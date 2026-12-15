@@ -3,29 +3,23 @@ System tray launcher for DnD Roller.
 Shows an icon in the system tray while running with Open and Quit options.
 """
 
+import ctypes
+import json
+import os
+import shutil
 import subprocess
 import sys
 import threading
 import time
+import urllib.request
 import webbrowser
-import json
 from pathlib import Path
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-try:
-    import pystray
-    from PIL import Image, ImageDraw
-except ImportError:
-    print("ERROR: Missing tray dependencies.")
-    print("Install with: pip install pystray pillow")
-    sys.exit(1)
-
-
+APP_NAME = "DnD Roller"
 APP_DIR = Path(__file__).resolve().parent
 APP_URL = "http://127.0.0.1:5173"
-PRESET_API_HOST = "127.0.0.1"
-PRESET_API_PORT_CANDIDATES = [5174, 5184, 5294]
-PRESETS_PATH = APP_DIR / "presets.json"
+VITE_SCRIPT = APP_DIR / "node_modules" / "vite" / "bin" / "vite.js"
+START_TIMEOUT_SECONDS = 30
 TRAY_ICON_PATHS = [
     APP_DIR / "assets" / "icons" / "dice-tray.ico",
     APP_DIR / "assets" / "icons" / "tray-icon.ico",
@@ -33,16 +27,47 @@ TRAY_ICON_PATHS = [
 ]
 
 
-def _resolve_npm_cmd() -> str | None:
-    """Resolve npm.cmd path for hidden/background process startup on Windows."""
+def show_error(message: str) -> None:
+    """Show a message box, because pythonw has no console to print to."""
+    mb_iconerror = 0x10
+    ctypes.windll.user32.MessageBoxW(None, message, APP_NAME, mb_iconerror)
+
+
+try:
+    import pystray
+    from PIL import Image, ImageDraw
+except ImportError:
+    show_error(
+        "Python packages are missing. Run this in the app folder:\n\n"
+        f'"{sys.executable.replace("pythonw.exe", "python.exe")}" -m pip install -r requirements.txt'
+    )
+    sys.exit(1)
+
+
+def find_node() -> str:
+    """Locate node.exe, also when PATH does not include it."""
     candidates = [
-        "C:\\Program Files\\nodejs\\npm.cmd",
-        str(Path.home() / "AppData" / "Roaming" / "npm" / "npm.cmd"),
+        shutil.which("node"),
+        str(Path(os.environ.get("ProgramFiles", "C:\\Program Files")) / "nodejs" / "node.exe"),
     ]
     for candidate in candidates:
-        if Path(candidate).exists():
+        if candidate and Path(candidate).exists():
             return candidate
-    return None
+    raise RuntimeError("Node.js was not found. Install it from https://nodejs.org and try again.")
+
+
+def app_version() -> str:
+    return json.loads((APP_DIR / "package.json").read_text(encoding="utf-8"))["version"]
+
+
+def app_is_running() -> bool:
+    """Check that this app, and not some other program, answers on APP_URL."""
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(f"{APP_URL}/api/presets", timeout=2) as response:
+            return json.load(response).get("app") == "dnd-dice-roller"
+    except (OSError, ValueError, AttributeError):
+        return False
 
 
 def create_dice_icon() -> Image.Image:
@@ -75,200 +100,88 @@ def create_dice_icon() -> Image.Image:
     return image
 
 
-class PresetRequestHandler(BaseHTTPRequestHandler):
-    """Tiny local API that stores quick presets in presets.json."""
-
-    file_lock = threading.Lock()
-
-    def log_message(self, format, *args):
-        # Keep tray mode quiet.
-        return
-
-    def _send_json(self, code: int, payload: dict) -> None:
-        body = json.dumps(payload).encode("utf-8")
-        self.send_response(code)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        self.end_headers()
-        self.wfile.write(body)
-
-    def do_OPTIONS(self):
-        self._send_json(200, {"ok": True})
-
-    def do_GET(self):
-        if self.path != "/presets":
-            self._send_json(404, {"ok": False, "error": "Not found"})
-            return
-
-        if not PRESETS_PATH.exists():
-            self._send_json(200, {"ok": True, "presets": []})
-            return
-
-        try:
-            with PresetRequestHandler.file_lock:
-                raw = PRESETS_PATH.read_text(encoding="utf-8")
-            parsed = json.loads(raw)
-            presets = parsed if isinstance(parsed, list) else parsed.get("presets", [])
-            if not isinstance(presets, list):
-                presets = []
-            self._send_json(200, {"ok": True, "presets": presets})
-        except Exception as exc:
-            self._send_json(500, {"ok": False, "error": str(exc)})
-
-    def do_POST(self):
-        if self.path != "/presets":
-            self._send_json(404, {"ok": False, "error": "Not found"})
-            return
-
-        try:
-            content_len = int(self.headers.get("Content-Length", "0"))
-            raw_body = self.rfile.read(content_len) if content_len > 0 else b"{}"
-            body = json.loads(raw_body.decode("utf-8"))
-            presets = body if isinstance(body, list) else body.get("presets", [])
-
-            if not isinstance(presets, list):
-                self._send_json(400, {"ok": False, "error": "presets must be an array"})
-                return
-
-            payload = {
-                "version": 1,
-                "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "presets": presets,
-            }
-
-            with PresetRequestHandler.file_lock:
-                PRESETS_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-
-            self._send_json(200, {"ok": True})
-        except Exception as exc:
-            self._send_json(500, {"ok": False, "error": str(exc)})
-
-
 class DiceRollerTray:
     def __init__(self) -> None:
         self.server_process = None
-        self.preset_api_server = None
-        self.preset_api_thread = None
-        self.preset_api_port = None
         self.icon = None
         self._stopping = False
-        self._opened_once = False
-
-    def start_preset_api(self) -> None:
-        """Start local presets API for file-based quick preset persistence."""
-        for port in PRESET_API_PORT_CANDIDATES:
-            try:
-                self.preset_api_server = ThreadingHTTPServer((PRESET_API_HOST, port), PresetRequestHandler)
-                self.preset_api_port = port
-                self.preset_api_thread = threading.Thread(target=self.preset_api_server.serve_forever, daemon=True)
-                self.preset_api_thread.start()
-                print(f"[TRAY] Preset API running on http://{PRESET_API_HOST}:{port}/presets")
-                return
-            except OSError:
-                continue
-
-        raise RuntimeError("Could not bind preset API to any fallback port.")
-
-    def stop_preset_api(self) -> None:
-        """Stop local presets API."""
-        if not self.preset_api_server:
-            return
-
-        try:
-            self.preset_api_server.shutdown()
-            self.preset_api_server.server_close()
-        except Exception:
-            pass
-        finally:
-            self.preset_api_server = None
 
     def start_server(self) -> None:
-        """Start the Vite development server."""
-        print("[TRAY] Starting Vite server...")
-        npm_cmd = _resolve_npm_cmd()
-        if not npm_cmd:
-            raise RuntimeError("Could not find npm.cmd. Please install Node.js and npm.")
+        """Start the Vite server and wait until it answers."""
+        if not VITE_SCRIPT.exists():
+            raise RuntimeError("The app is not installed yet. Run 'npm install' in the app folder first.")
 
+        # Run node directly, not through npm, so Quit stops the real server.
+        # The server also exits when this stdin pipe closes (see vite.config.js),
+        # so it does not stay behind if the tray app is killed.
         self.server_process = subprocess.Popen(
-            [npm_cmd, "run", "local"],
+            [find_node(), str(VITE_SCRIPT)],
             cwd=str(APP_DIR),
+            env={**os.environ, "DICE_ROLLER_TRAY": "1"},
+            stdin=subprocess.PIPE,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             creationflags=subprocess.CREATE_NO_WINDOW,
         )
-        # Wait for server to start
-        time.sleep(2)
+
+        deadline = time.monotonic() + START_TIMEOUT_SECONDS
+        while time.monotonic() < deadline:
+            if self.server_process.poll() is not None:
+                raise RuntimeError("The server could not start. Port 5173 may be in use by another program.")
+            if app_is_running():
+                return
+            time.sleep(0.2)
+        raise RuntimeError("The server took too long to start.")
 
     def stop_server(self) -> None:
-        """Stop the Vite development server."""
-        if not self.server_process:
+        """Stop the Vite server."""
+        self._stopping = True
+        if not self.server_process or self.server_process.poll() is not None:
             return
 
-        print("[TRAY] Stopping server...")
-        if self.server_process.poll() is None:
-            self.server_process.terminate()
-            try:
-                self.server_process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                self.server_process.kill()
+        self.server_process.terminate()
+        try:
+            self.server_process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            self.server_process.kill()
 
     def open_app(self, icon, item) -> None:
         """Open the app in the default browser."""
-        print("[TRAY] Opening app in browser...")
         webbrowser.open_new_tab(APP_URL)
 
     def quit_app(self, icon, item) -> None:
         """Quit the application."""
-        print("[TRAY] Quitting...")
-        self._stopping = True
-        self.stop_preset_api()
         self.stop_server()
         icon.stop()
 
     def watch_server(self) -> None:
-        """Monitor the server and stop tray if server crashes."""
-        while not self._stopping:
-            if self.server_process and self.server_process.poll() is not None:
-                print("[TRAY] Server stopped unexpectedly")
-                self._stopping = True
-                if self.icon:
-                    self.icon.stop()
-                break
-            time.sleep(2)
+        """Close the tray icon if the server stops unexpectedly."""
+        self.server_process.wait()
+        if not self._stopping:
+            self.icon.stop()
+            show_error("The dice roller server stopped unexpectedly. Start the app again.")
 
     def run(self) -> None:
-        """Start the tray icon and server."""
-        self.start_preset_api()
-        self.start_server()
-
-        # Open exactly one tab on startup.
-        if not self._opened_once:
-            self._opened_once = True
+        """Start the server and the tray icon."""
+        if app_is_running():
             webbrowser.open_new_tab(APP_URL)
+            return
 
-        # Create menu
-        menu = pystray.Menu(
-            pystray.MenuItem("Open", self.open_app),
-            pystray.MenuItem("Quit", self.quit_app),
-        )
+        self.start_server()
+        webbrowser.open_new_tab(APP_URL)
 
-        # Create tray icon
         self.icon = pystray.Icon(
             "dnd_roller",
             create_dice_icon(),
-            "DnD Roller",
-            menu,
+            f"{APP_NAME} v{app_version()}",
+            pystray.Menu(
+                pystray.MenuItem("Open", self.open_app, default=True),
+                pystray.MenuItem("Quit", self.quit_app),
+            ),
         )
 
-        # Start watcher thread
-        watcher = threading.Thread(target=self.watch_server, daemon=True)
+        watcher = threading.Thread(target=self.watch_server)
         watcher.start()
-
-        print("[TRAY] System tray initialized. Right-click for menu.")
         self.icon.run()
 
 
@@ -276,13 +189,8 @@ if __name__ == "__main__":
     app = DiceRollerTray()
     try:
         app.run()
-    except KeyboardInterrupt:
-        print("[TRAY] Interrupted")
-        app.stop_preset_api()
-        app.stop_server()
-        sys.exit(0)
-    except Exception as e:
-        print(f"[TRAY] Error: {e}")
-        app.stop_preset_api()
-        app.stop_server()
+    except Exception as error:
+        show_error(str(error))
         sys.exit(1)
+    finally:
+        app.stop_server()

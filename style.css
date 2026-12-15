@@ -99,6 +99,12 @@ body {
   font-size: 0.9rem;
 }
 
+.app-version {
+  color: var(--gold-strong);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .preset-panel {
   border-radius: 12px;
   border: 1px solid var(--border);

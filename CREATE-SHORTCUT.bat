@@ -1,38 +1,17 @@
 @echo off
-setlocal enabledelayedexpansion
+setlocal
 
-REM Create Windows Desktop Shortcut for DnD Roller
-REM This script creates a shortcut that launches the app without showing a cmd prompt
+REM Creates a "DnD Roller" desktop shortcut that starts the app without a console window.
+set "APP_DIR=%~dp0"
 
-set "SCRIPT_DIR=%~dp0"
-set "DESKTOP=%USERPROFILE%\Desktop"
-set "SHORTCUT_PATH=%DESKTOP%\DnD Roller.lnk"
+powershell -NoProfile -Command "$ErrorActionPreference = 'Stop'; $dir = $env:APP_DIR; $path = Join-Path ([Environment]::GetFolderPath('Desktop')) 'DnD Roller.lnk'; $s = (New-Object -ComObject WScript.Shell).CreateShortcut($path); $s.TargetPath = Join-Path $env:SystemRoot 'System32\wscript.exe'; $s.Arguments = [char]34 + $dir + 'launcher.vbs' + [char]34; $s.WorkingDirectory = $dir; $s.IconLocation = $dir + 'assets\icons\Dice-Icon.ico'; $s.Save(); Write-Host ('[SUCCESS] Shortcut created: ' + $path)"
 
-REM Use PowerShell to create the shortcut
-powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-"$WshShell = New-Object -ComObject WScript.Shell; ^
-$Shortcut = $WshShell.CreateShortcut('%SHORTCUT_PATH%'); ^
-$Shortcut.TargetPath = 'C:\\Windows\\System32\\cscript.exe'; ^
-$Shortcut.Arguments = '""!SCRIPT_DIR!launcher.vbs""'; ^
-$Shortcut.WorkingDirectory = '!SCRIPT_DIR!'; ^
-$Shortcut.IconLocation = '!SCRIPT_DIR!assets\icons\Dice-Icon.png'; ^
-$Shortcut.WindowStyle = 7; ^
-$Shortcut.Save()"
-
-if !errorlevel! equ 0 (
-  echo [SUCCESS] Desktop shortcut created: %SHORTCUT_PATH%
-  echo.
-  echo The shortcut will:
-  echo - Hide the command prompt window
-  echo - Show a system tray icon labeled "DnD Roller"
-  echo - Right-click menu with "Open" and "Quit" options
-  echo - Automatically open the app in your browser
-  echo.
-  echo You can now double-click the "DnD Roller" icon on your desktop to start!
-) else (
-  echo [ERROR] Failed to create shortcut
+if errorlevel 1 (
+  echo [ERROR] Failed to create shortcut.
   pause
   exit /b 1
 )
 
+echo Double-click "DnD Roller" on your desktop to start.
+pause
 endlocal
