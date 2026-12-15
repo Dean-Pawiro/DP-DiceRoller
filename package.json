@@ -1,0 +1,19 @@
+{
+  "name": "dice-roller",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "local": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@3d-dice/dice-box": "^1.1.4",
+    "open": "^9.1.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.14"
+  }
+}
