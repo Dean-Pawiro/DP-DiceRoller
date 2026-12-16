@@ -1,5 +1,5 @@
 const ALLOWED_SIDES = new Set([4, 6, 8, 10, 12, 20]);
-const MAX_DICE = 24;
+const MAX_DICE = 40;
 const MAX_FORMULA_LENGTH = 150;
 const MAX_MODIFIER = 9999;
 
@@ -96,4 +96,38 @@ function stringifyTerms(terms) {
       return `${signPrefix}${term.value}`;
     })
     .join("");
+}
+
+/** Adds formulas together, each multiplied, for example [["1d8", 1], ["1d8", 2]] is 3d8. */
+export function combineFormulas(parts) {
+  const dice = new Map();
+  let modifier = 0;
+  for (const [formula, times] of parts) {
+    const parsed = parseFormula(formula);
+    for (const term of parsed.ok ? parsed.terms : [{ type: "mod", sign: 1, value: Number(formula) || 0 }]) {
+      const amount = term.sign * times;
+      if (term.type === "mod") {
+        modifier += amount * term.value;
+      } else {
+        dice.set(term.sides, (dice.get(term.sides) || 0) + amount * term.count);
+      }
+    }
+  }
+
+  const terms = [...dice].map(([sides, count]) => `${count}d${sides}`);
+  return `${terms.join("+")}${terms.length > 0 ? signed(modifier) : modifier}`;
+}
+
+/** Doubles the dice but not the modifier, as on a critical hit. */
+export function doubleDice(formula) {
+  const { terms } = parseFormula(formula);
+  return stringifyTerms(terms.map((term) => (term.type === "dice" ? { ...term, count: term.count * 2 } : term)));
+}
+
+/** Returns "+3", "-1" or an empty string for 0. */
+export function signed(value) {
+  if (value === 0) {
+    return "";
+  }
+  return value > 0 ? `+${value}` : String(value);
 }

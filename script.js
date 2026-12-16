@@ -4,11 +4,14 @@ import { addDieToFormula, parseFormula } from "./formula.js";
 import { createHistory } from "./history.js";
 import { ICON_PATHS, MAX_LABEL_LENGTH, iconUrl, loadPresets, savePresets } from "./presets.js";
 import { initSounds, playDieStop, setMasterVolume, startRollSounds, stopRollSounds } from "./sound.js";
+import { createSpellTab } from "./spell-tab.js";
 import { readStorage, writeStorage } from "./storage.js";
 
 const CANONICAL_HOST = "127.0.0.1";
 const CANONICAL_PORT = "5173";
 const SETTINGS_STORAGE_KEY = "dice-roller-settings-v1";
+// Larger groups of the same die are shown on one line.
+const MAX_DICE_LINES = 5;
 const IDLE_TEXT = "Press a die or roll a formula.";
 
 const byId = (id) => document.getElementById(id);
@@ -68,6 +71,7 @@ async function bootstrap() {
   renderPresets();
   bindPresetEditor();
   bindControls();
+  bindTabs();
 }
 
 function bindControls() {
@@ -122,17 +126,24 @@ function enforceCanonicalOrigin() {
 
 // ---- Rolling ----
 
-async function runFormula(rawFormula, label = "") {
+/**
+ * Rolls a formula and shows the result. Options:
+ * - label: name for the history
+ * - isCheck: false for damage and other rolls without advantage or crits
+ * - halfOnSave: also show half of the total
+ * Returns the total and crit, or null if there is no result.
+ */
+async function runFormula(rawFormula, { label = "", isCheck = true, halfOnSave = false } = {}) {
   const parsed = parseFormula(rawFormula);
   if (!diceReady || !parsed.ok) {
     showMessage(parsed.error || "Dice engine is not ready yet.");
-    return;
+    return null;
   }
 
   currentRollId += 1;
   const rollId = currentRollId;
   const dice = expandDice(parsed.terms);
-  const singleD20 = findSingleD20(dice);
+  const singleD20 = isCheck ? findSingleD20(dice) : null;
   const mode = singleD20 ? selectedRollMode() : "normal";
   const modifier = parsed.terms
     .filter((term) => term.type === "mod")
@@ -148,7 +159,7 @@ async function runFormula(rawFormula, label = "") {
   try {
     const engineResults = await diceBox.roll(thrown.map(({ sides }) => ({ sides, qty: 1, themeColor: diceColor() })));
     if (rollId !== currentRollId) {
-      return;
+      return null;
     }
 
     const values = readDiceValues(engineResults, thrown);
@@ -165,18 +176,20 @@ async function runFormula(rawFormula, label = "") {
     const crit = { 20: "success", 1: "failure" }[singleD20?.value] || "";
     const detail = formatResult(dice, modifier, mode);
 
-    resultText.textContent = detail;
+    resultText.textContent = `${label ? `${label}\n` : ""}${detail}${halfOnSave ? `\nSave succeeds: ${Math.floor(total / 2)}` : ""}`;
     resultTotalValue.textContent = String(total);
     showRollFace(`Total ${total}`);
     rollHistory.add({ label, formula: parsed.normalized, mode, total, detail, crit });
     if (crit) {
       playCrit(crit);
     }
+    return { total, crit };
   } catch (error) {
     if (rollId === currentRollId) {
       showMessage(`Roll failed: ${error.message || error}`);
       showRollFace("Error");
     }
+    return null;
   } finally {
     if (rollId === currentRollId) {
       stopRollSounds();
@@ -217,15 +230,25 @@ function readDiceValues(engineResults, thrown) {
 }
 
 function formatResult(dice, modifier, mode) {
-  const lines = dice.map((die) => {
-    const sign = die.sign === -1 ? "-" : "";
-    const note = die.dropped ? ` (${mode}, dropped ${die.dropped})` : "";
-    return `${sign}1d${die.sides}(${die.value})=${sign}${die.value}${note}`;
-  });
+  const groups = Map.groupBy(dice, ({ sides, sign }) => `${sign === -1 ? "-" : ""}d${sides}`);
+  const lines = [...groups.values()].flatMap(formatGroup);
   if (modifier !== 0) {
     lines.push(`modifier(${modifier > 0 ? "+" : ""}${modifier})=${modifier}`);
   }
   return lines.join("\n");
+
+  function formatGroup(group) {
+    const { sides, sign } = group[0];
+    const minus = sign === -1 ? "-" : "";
+    if (group.length > MAX_DICE_LINES) {
+      const sum = group.reduce((total, die) => total + die.value, 0);
+      return [`${minus}${group.length}d${sides}(${group.map((die) => die.value).join(", ")})=${minus}${sum}`];
+    }
+    return group.map((die) => {
+      const note = die.dropped ? ` (${mode}, dropped ${die.dropped})` : "";
+      return `${minus}1d${sides}(${die.value})=${minus}${die.value}${note}`;
+    });
+  }
 }
 
 function showMessage(message) {
@@ -263,7 +286,7 @@ function renderPresets() {
         return;
       }
       formulaInput.value = preset.formula;
-      runFormula(preset.formula, preset.label);
+      runFormula(preset.formula, { label: preset.label });
     });
     return button;
   }));
@@ -334,7 +357,31 @@ async function savePresetFromForm() {
   }[savedTo]);
 }
 
-// ---- Sound and dice colour ----
+// ---- Tabs ----
+
+function bindTabs() {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  let spellTab = null;
+
+  const select = (name) => {
+    for (const tab of tabs) {
+      const isSelected = tab.dataset.tab === name;
+      tab.setAttribute("aria-selected", String(isSelected));
+      byId(tab.getAttribute("aria-controls")).hidden = !isSelected;
+    }
+    editPresetsBtn.hidden = name !== "weapons";
+    byId("spellActions").hidden = name !== "spells";
+    updateSettings({ tab: name });
+    if (name === "spells") {
+      spellTab ||= createSpellTab({ roll: runFormula, showMessage });
+    }
+  };
+
+  tabs.forEach((tab) => tab.addEventListener("click", () => select(tab.dataset.tab)));
+  select(settings.tab);
+}
+
+// ---- Settings ----
 
 function loadSettings() {
   const stored = readStorage(SETTINGS_STORAGE_KEY) || {};
@@ -342,6 +389,7 @@ function loadSettings() {
     volume: Number.isFinite(stored.volume) ? Math.min(100, Math.max(0, stored.volume)) : 100,
     muted: stored.muted === true,
     randomColor: stored.randomColor !== false,
+    tab: stored.tab === "spells" ? "spells" : "weapons",
     color: /^#[0-9a-f]{6}$/i.test(stored.color) ? stored.color : "#b3202c",
   };
 }

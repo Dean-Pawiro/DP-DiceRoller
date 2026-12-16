@@ -122,6 +122,151 @@ body {
   color: var(--muted);
 }
 
+[hidden] {
+  display: none !important;
+}
+
+.tabs,
+.head-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 3px 5px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font: 700 0.85rem "Segoe UI", Tahoma, sans-serif;
+}
+
+.tabs button[aria-selected="true"] {
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.spell-list {
+  max-height: 218px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.spell-list h3 {
+  margin: 8px 0 4px;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.spell-list h3:first-child {
+  margin-top: 0;
+}
+
+.spell-row,
+.spell-roll {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 6px 9px;
+  background: #000;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  font: 600 0.8rem "Segoe UI", Tahoma, sans-serif;
+}
+
+.spell-row {
+  margin-bottom: 4px;
+}
+
+.spell-row:hover,
+.spell-roll:hover {
+  border-color: rgba(180, 122, 42, 0.72);
+}
+
+.spell-row small,
+.spell-roll strong {
+  flex: none;
+  color: var(--gold-strong);
+}
+
+.spell-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.98rem;
+}
+
+.spell-meta,
+.spell-save,
+.spell-hint {
+  margin: 6px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.spell-save {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.spell-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.spell-slot select {
+  padding: 5px 8px;
+  font-size: 0.82rem;
+}
+
+.spell-actions {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.spell-crit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.spell-text {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.spell-text summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.spell-text div {
+  max-height: 170px;
+  margin-top: 5px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  white-space: pre-wrap;
+}
+
 .small-btn {
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -279,7 +424,11 @@ body {
 }
 
 #formulaInput,
-.preset-dialog input[type="text"] {
+.app-dialog input[type="text"],
+.app-dialog input[type="number"],
+.app-dialog select,
+.app-dialog textarea,
+.spell-slot select {
   width: 100%;
   min-width: 0;
   border: 1px solid var(--border);
@@ -292,7 +441,8 @@ body {
 }
 
 #formulaInput:focus,
-.preset-dialog input[type="text"]:focus {
+.app-dialog :is(input[type="text"], input[type="number"], select, textarea):focus,
+.spell-slot select:focus {
   border-color: color-mix(in srgb, var(--gold) 70%, var(--border));
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 28%, transparent);
 }
@@ -478,7 +628,7 @@ body {
   background: var(--border);
 }
 
-.preset-dialog {
+.app-dialog {
   width: min(360px, calc(100vw - 32px));
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -488,34 +638,34 @@ body {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
 }
 
-.preset-dialog::backdrop {
+.app-dialog::backdrop {
   background: rgba(4, 6, 10, 0.65);
 }
 
-.preset-dialog form {
+.app-dialog form {
   display: grid;
   gap: 12px;
 }
 
-.preset-dialog h2 {
+.app-dialog h2 {
   margin: 0;
   font: 700 1.15rem Georgia, "Times New Roman", serif;
 }
 
-.preset-dialog form > label {
+.app-dialog form:not(.spell-filters) label:not(.check-label, .icon-options label) {
   display: grid;
   gap: 5px;
   font-size: 0.82rem;
   color: var(--muted);
 }
 
-.preset-dialog fieldset {
+.app-dialog fieldset {
   margin: 0;
   padding: 0;
   border: 0;
 }
 
-.preset-dialog legend {
+.app-dialog legend {
   padding: 0 0 5px;
   font-size: 0.82rem;
   color: var(--muted);
@@ -558,9 +708,154 @@ body {
 }
 
 .dialog-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
   gap: 8px;
+}
+
+.dialog-actions button {
+  flex: 1;
+}
+
+.app-dialog .check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.app-dialog input[type="checkbox"],
+.spell-crit input {
+  margin: 0;
+  accent-color: var(--gold);
+}
+
+.app-dialog select option,
+.spell-slot option {
+  background: #0c121c;
+}
+
+.app-dialog textarea {
+  resize: vertical;
+  font-weight: 400;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+
+.stats-numbers {
+  margin: 0;
+  font-weight: 700;
+  color: var(--gold-strong);
+}
+
+#customSpellDialog {
+  width: min(460px, calc(100vw - 32px));
+}
+
+.app-dialog.is-wide {
+  width: min(640px, calc(100vw - 24px));
+  height: min(720px, calc(100vh - 24px));
+}
+
+.app-dialog.is-wide[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.app-dialog .spell-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-dialog .spell-filters input[type="text"] {
+  flex: 1 1 100%;
+}
+
+.app-dialog .spell-filters select {
+  flex: 1 1 120px;
+  width: auto;
+}
+
+.spell-filters label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.picker-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.picker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 0 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.picker-row label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0 7px 10px;
+  cursor: pointer;
+}
+
+.picker-row strong,
+.picker-row label small {
+  display: block;
+}
+
+.picker-row strong {
+  font-size: 0.9rem;
+}
+
+.picker-row small {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.picker-row .picker-dice {
+  font-weight: 700;
+  color: var(--gold-strong);
+}
+
+.picker-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.picker-foot span {
+  flex: 1;
+}
+
+.spell-credit {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.spell-credit a {
+  color: inherit;
 }
 
 .crit-overlay {

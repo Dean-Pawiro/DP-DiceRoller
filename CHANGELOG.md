@@ -2,6 +2,19 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 1.3.0 - 2026-12-16
+
+### Added
+- Spells tab with the 319 spells from the free 5e rules (SRD 5.1), 105 of them with dice to roll.
+- Pick the spells you have, choose the level to cast at, and roll attacks, damage and healing.
+- Spell attack bonus and save DC, worked out from your level and spellcasting modifier.
+- Critical hits double the damage dice, ticked automatically after a natural 20 on the attack.
+- Your own spells, for ones that are not in the free rules.
+
+### Changed
+- The dice limit is now 40, enough for Meteor Swarm.
+- More than five of the same die are shown on one line.
+
 ## 1.2.0 - 2026-12-16
 
 ### Added

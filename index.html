@@ -22,12 +22,22 @@
           </div>
         </header>
 
-        <section class="preset-panel" aria-label="Preset rolls">
+        <section class="preset-panel" aria-label="Weapons and spells">
           <div class="panel-head">
-            <h2 class="panel-label">Quick Presets</h2>
+            <div class="tabs" role="tablist" aria-label="Weapons and spells">
+              <button type="button" role="tab" data-tab="weapons" aria-controls="weaponsPanel" aria-selected="true">Weapons</button>
+              <button type="button" role="tab" data-tab="spells" aria-controls="spellsPanel" aria-selected="false">Spells</button>
+            </div>
             <button id="editPresetsBtn" class="small-btn" type="button">Edit</button>
+            <div id="spellActions" class="head-actions" hidden>
+              <button id="spellStatsBtn" class="small-btn" type="button">Stats</button>
+              <button id="chooseSpellsBtn" class="small-btn" type="button">Choose</button>
+            </div>
           </div>
-          <div id="presetGrid" class="preset-grid"></div>
+          <div id="weaponsPanel" role="tabpanel" aria-label="Weapons">
+            <div id="presetGrid" class="preset-grid"></div>
+          </div>
+          <div id="spellsPanel" class="spells-panel" role="tabpanel" aria-label="Spells" hidden></div>
         </section>
 
         <section class="dice-panel" aria-label="Dice picker">
@@ -84,7 +94,7 @@
       </section>
     </main>
 
-    <dialog id="presetDialog" class="preset-dialog" aria-labelledby="presetDialogTitle">
+    <dialog id="presetDialog" class="app-dialog" aria-labelledby="presetDialogTitle">
       <form id="presetForm">
         <h2 id="presetDialogTitle">Edit preset</h2>
         <label>Name <input name="label" type="text" autocomplete="off" /></label>
@@ -96,6 +106,87 @@
         <p id="presetError" class="form-error" role="alert"></p>
         <div class="dialog-actions">
           <button id="presetCancelBtn" class="clear-btn" type="button">Cancel</button>
+          <button class="roll-btn" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="spellPicker" class="app-dialog is-wide" aria-labelledby="spellPickerTitle">
+      <h2 id="spellPickerTitle">Choose your spells</h2>
+      <form id="spellFilters" class="spell-filters">
+        <input name="search" type="text" placeholder="Search by name" aria-label="Search by name" autocomplete="off" spellcheck="false" />
+        <select name="class" aria-label="Class">
+          <option value="">All classes</option>
+          <option value="custom">My own spells</option>
+        </select>
+        <select name="level" aria-label="Spell level">
+          <option value="">All levels</option>
+        </select>
+        <label><input name="withDice" type="checkbox" /> With dice</label>
+        <label><input name="mine" type="checkbox" /> Chosen</label>
+      </form>
+      <div id="spellPickerList" class="picker-list"></div>
+      <p class="spell-credit">
+        Spells from the System Reference Document 5.1 by Wizards of the Coast LLC,
+        <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noreferrer">CC BY 4.0</a>.
+      </p>
+      <div class="picker-foot">
+        <span id="spellPickerCount"></span>
+        <button id="addCustomSpellBtn" class="clear-btn" type="button">Add my own</button>
+        <button id="spellPickerDoneBtn" class="roll-btn" type="button">Done</button>
+      </div>
+    </dialog>
+
+    <dialog id="statsDialog" class="app-dialog" aria-labelledby="statsTitle">
+      <form id="statsForm">
+        <h2 id="statsTitle">Spellcasting stats</h2>
+        <label>Character level <input name="characterLevel" type="number" min="1" max="20" required /></label>
+        <label>Spellcasting modifier (Wisdom for a ranger) <input name="modifier" type="number" min="-5" max="15" required /></label>
+        <label>Bonus from magic items <input name="itemBonus" type="number" min="0" max="10" required /></label>
+        <p id="statsNumbers" class="stats-numbers"></p>
+        <div class="dialog-actions">
+          <button id="statsCancelBtn" class="clear-btn" type="button">Cancel</button>
+          <button class="roll-btn" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="customSpellDialog" class="app-dialog" aria-labelledby="customSpellTitle">
+      <form id="customSpellForm">
+        <h2 id="customSpellTitle">Add my own spell</h2>
+        <label>Name <input name="name" type="text" maxlength="60" autocomplete="off" /></label>
+        <div class="form-row">
+          <label>Level <select name="level"></select></label>
+          <label>Attack roll
+            <select name="attack">
+              <option value="">None</option>
+              <option value="melee">Melee</option>
+              <option value="ranged">Ranged</option>
+            </select>
+          </label>
+          <label>Saving throw <select name="save"><option value="">None</option></select></label>
+        </div>
+        <div class="form-row">
+          <label>Dice <input name="dice" type="text" placeholder="1d10" autocomplete="off" spellcheck="false" /></label>
+          <label>Rolls for
+            <select name="kind">
+              <option value="damage">Damage</option>
+              <option value="heal">Healing</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>Damage type <input name="type" type="text" maxlength="40" placeholder="piercing" autocomplete="off" /></label>
+        </div>
+        <label><span id="customHigherLabel">Extra dice per higher spell level</span>
+          <input name="higher" type="text" placeholder="1d10" autocomplete="off" spellcheck="false" />
+        </label>
+        <label class="check-label"><input name="half" type="checkbox" /> Half damage when the save succeeds</label>
+        <label class="check-label"><input name="mod" type="checkbox" /> Add my spellcasting modifier</label>
+        <label>Notes <textarea name="text" rows="3" maxlength="2000"></textarea></label>
+        <p id="customSpellError" class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="customSpellDeleteBtn" class="clear-btn" type="button">Delete</button>
+          <button id="customSpellCancelBtn" class="clear-btn" type="button">Cancel</button>
           <button class="roll-btn" type="submit">Save</button>
         </div>
       </form>

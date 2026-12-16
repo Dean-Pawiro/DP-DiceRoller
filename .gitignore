@@ -3,6 +3,8 @@ dist/
 .vscode/
 __pycache__/
 
-# Personal presets, created by the app
+# Personal data, created by the app
 presets.json
 presets.json.tmp
+spellbook.json
+spellbook.json.tmp

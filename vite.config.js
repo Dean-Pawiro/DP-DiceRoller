@@ -1,17 +1,17 @@
 import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
-import { presetApi } from "./preset-api.js";
+import { dataApi } from "./data-api.js";
 
 const { version } = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 const address = { host: "127.0.0.1", port: 5173, strictPort: true };
 
 export default defineConfig({
-  server: { ...address, watch: { ignored: ["**/presets.json*"] } },
+  server: { ...address, watch: { ignored: ["**/presets.json*", "**/spellbook.json*"] } },
   preview: address,
   // Keep sounds as files: script.js groups them by file name.
   build: { assetsInlineLimit: 0 },
   plugins: [
-    presetApi(new URL("./presets.json", import.meta.url)),
+    dataApi(new URL("./", import.meta.url)),
     {
       name: "app-version",
       transformIndexHtml: (html) => html.replaceAll("%APP_VERSION%", version),

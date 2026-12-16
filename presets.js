@@ -1,11 +1,10 @@
 import { parseFormula } from "./formula.js";
-import { readStorage, writeStorage } from "./storage.js";
+import { readStorage } from "./storage.js";
+import { createSyncedStore } from "./synced-store.js";
 
 export const MAX_LABEL_LENGTH = 60;
-const PRESET_STORAGE_KEY = "dice-roller-presets-v3";
 const LEGACY_PRESET_STORAGE_KEY = "dice-roller-presets-v2";
-const PRESET_API_URL = "/api/presets";
-const PRESET_API_TIMEOUT_MS = 3000;
+const store = createSyncedStore({ url: "/api/presets", field: "presets", storageKey: "dice-roller-presets-v3" });
 const ICON_MODULES = import.meta.glob("./assets/icons/*.png", { eager: true, import: "default" });
 const DEFAULT_PRESETS = [
   { label: "Attack", formula: "1d20+5", icon: "assets/icons/sword-1.png" },
@@ -43,87 +42,44 @@ function samePresets(a, b) {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
-// presets.json is the source of truth. The browser keeps a copy, marked as
-// unsynced when the file could not be written, so no edit is lost.
+/** Loads presets from presets.json, or from the browser when that has newer or the only edits. */
 export async function loadPresets() {
-  const stored = readStorage(PRESET_STORAGE_KEY);
-  const local = Array.isArray(stored?.presets) ? normalizePresetList(stored.presets) : null;
+  const stored = await store.read();
+  const local = Array.isArray(stored.local.value) ? normalizePresetList(stored.local.value) : null;
   const legacyList = readStorage(LEGACY_PRESET_STORAGE_KEY);
   const legacy = Array.isArray(legacyList) ? normalizePresetList(legacyList) : null;
-  const file = await loadPresetsFromFile();
 
-  if (!file.ok) {
+  if (!Array.isArray(stored.file)) {
     return local || legacy || normalizePresetList(DEFAULT_PRESETS);
   }
 
-  let current = file.presets;
-  let needsSave = false;
-
-  if (local && (!stored.synced || !current)) {
-    current = local;
-    needsSave = true;
-  } else if (!local && legacy && (!current || (
-    !samePresets(legacy, current)
-    && window.confirm(
-      "This browser has older preset edits that differ from presets.json.\n\n"
-      + `In this browser:\n${describePresets(legacy)}\n\n`
-      + `In presets.json:\n${describePresets(current)}\n\n`
-      + "OK = use the ones from this browser\nCancel = use presets.json",
-    )
-  ))) {
-    current = legacy;
-    needsSave = true;
+  const file = stored.file.length > 0 ? normalizePresetList(stored.file) : null;
+  const useLocal = local && (!stored.local.synced || !file);
+  const useLegacy = !local && legacy && (!file || (!samePresets(legacy, file) && confirmLegacy(legacy, file)));
+  if (useLocal || useLegacy) {
+    const presets = useLocal ? local : legacy;
+    await store.save(presets);
+    return presets;
   }
 
-  current ||= normalizePresetList(DEFAULT_PRESETS);
-  if (needsSave) {
-    await savePresets(current);
-  } else {
-    storeInBrowser(current, true);
-  }
-  return current;
+  const presets = file || normalizePresetList(DEFAULT_PRESETS);
+  store.storeInBrowser(presets, true);
+  return presets;
+}
+
+export function savePresets(presets) {
+  return store.save(presets);
+}
+
+function confirmLegacy(legacy, file) {
+  return window.confirm(
+    "This browser has older preset edits that differ from presets.json.\n\n"
+    + `In this browser:\n${describePresets(legacy)}\n\n`
+    + `In presets.json:\n${describePresets(file)}\n\n`
+    + "OK = use the ones from this browser\nCancel = use presets.json",
+  );
 }
 
 function describePresets(list) {
   return list.map((preset) => `- ${preset.label}: ${preset.formula}`).join("\n");
-}
-
-// Returns "file", "browser" or "none", depending on where the presets were stored.
-export async function savePresets(presetList) {
-  const inBrowser = storeInBrowser(presetList, false);
-  try {
-    const response = await fetch(PRESET_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ presets: presetList }),
-      signal: AbortSignal.timeout(PRESET_API_TIMEOUT_MS),
-    });
-    if (response.ok) {
-      storeInBrowser(presetList, true);
-      return "file";
-    }
-  } catch {
-    // Server not reachable: the browser copy stays marked as unsynced.
-  }
-  return inBrowser ? "browser" : "none";
-}
-
-async function loadPresetsFromFile() {
-  try {
-    const response = await fetch(PRESET_API_URL, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(PRESET_API_TIMEOUT_MS),
-    });
-    const payload = await response.json();
-    if (!response.ok || !Array.isArray(payload.presets)) {
-      return { ok: false };
-    }
-    return { ok: true, presets: payload.presets.length > 0 ? normalizePresetList(payload.presets) : null };
-  } catch {
-    return { ok: false };
-  }
-}
-
-function storeInBrowser(presets, synced) {
-  return writeStorage(PRESET_STORAGE_KEY, { presets, synced });
 }
