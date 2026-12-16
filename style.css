@@ -192,6 +192,10 @@ body {
   border-color: rgba(180, 122, 42, 0.72);
 }
 
+.spell-row span {
+  flex: 1;
+}
+
 .spell-row small,
 .spell-roll strong {
   flex: none;
@@ -539,6 +543,8 @@ body {
 
 .arena-wrap {
   position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
   min-width: 0;
   border-left: 1px solid var(--border);
   background-image: url("assets/images/table-background.jpg");
@@ -548,15 +554,97 @@ body {
 }
 
 .arena {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  min-height: 0;
   overflow: hidden;
 }
 
 .arena canvas {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Keeps these inside the dice table, above the spell bar. */
+.roll-face,
+.settings-bar {
+  grid-area: 1 / 1 / 2 / 2;
+}
+
+.spell-bar {
+  grid-area: 2 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: safe center;
+  gap: 5px;
+  max-height: 128px;
+  padding: 8px 10px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border-top: 1px solid var(--border);
+  background: var(--panel-strong);
+}
+
+.bar-spell {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(217, 165, 84, 0.4);
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+}
+
+.bar-spell.is-new-level {
+  margin-left: 9px;
+}
+
+.bar-spell:hover,
+.bar-spell:focus-visible,
+.bar-spell[aria-pressed="true"] {
+  border-color: var(--gold-strong);
+  box-shadow: 0 0 0 1px var(--gold-strong);
+  outline: none;
+}
+
+.bar-spell:hover img {
+  filter: brightness(1.2);
+}
+
+.bar-spell small {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  min-width: 16px;
+  padding: 0 3px;
+  border-top-left-radius: 6px;
+  background: rgba(8, 12, 19, 0.85);
+  color: var(--ink);
+  font: 700 0.72rem/16px "Segoe UI", Tahoma, sans-serif;
+}
+
+.spell-icon {
+  flex: none;
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+}
+
+.bar-spell .spell-icon {
+  width: 100%;
+  height: 100%;
+}
+
+.spell-title .spell-icon,
+.picker-row .spell-icon {
+  width: 36px;
+  height: 36px;
 }
 
 .roll-face {
@@ -971,6 +1059,19 @@ body {
 
   .arena-wrap {
     border-left: 0;
+  }
+
+  /* One row that scrolls sideways, to leave room for the dice. */
+  .spell-bar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    padding: 6px 8px;
+    overflow: auto hidden;
+  }
+
+  .bar-spell {
+    width: 46px;
+    height: 46px;
   }
 
   .roll-face {

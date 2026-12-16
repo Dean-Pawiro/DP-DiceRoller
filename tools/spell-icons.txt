@@ -1,0 +1,393 @@
+# spell-id | colour | layers. See build-spell-icons.py for the format.
+
+# ---- Cantrips ----
+acid-splash | acid | petals
+chill-touch | green | skeletal-hand
+dancing-lights | arcane | drop 50 16 34 90; drop 84 50 34 180; drop 50 84 34 270; drop 16 50 34; disc 50 50 40
+druidcraft | tan | sprout
+eldritch-blast | red | bolt 44 56 96 60; burst6 78 22 44
+fire-bolt | fire | fire-ray 50 50 96
+guidance | gold | pointing; sparkle 78 18 30
+light | arcane | light-bulb 50 52 62; rays-long
+mage-hand | arcane | hand; dashes
+mending | arcane | hammer-drop 50 50 92; sparkle 82 78 26
+message | arcane | conversation
+minor-illusion | arcane | lined-man 50 54 88; rays-top 50 46 96
+poison-spray | acid | skull-crossed-bones 50 30 60; rays-down 50 78 80; rays-down 50 92 110
+prestidigitation | arcane | fairy-wand; sparkle 24 24 30
+produce-flame | fire | flame 50 30 48; open-palm 50 74 66
+ray-of-frost | cold | snow 60 50 78; streaks 18 26 44; streaks 18 78 44
+resistance | gold | shield 50 50 96; fist 50 48 56
+sacred-flame | holy | flame 50 44 88; rays-top 50 88 70
+shillelagh | gold | wood-club; sparkle 24 24 28
+shocking-grasp | storm | hand 44 56 78; bolt 80 24 44 20; bolt 14 24 40 -20
+spare-the-dying | heal | heart 50 54 80; plus 50 54 40; rays-top 50 30 100
+thaumaturgy | gold | shouting 50 52 92
+true-strike | purple | target; sparkle 50 50 34
+vicious-mockery | purple | sharp-smile 50 62 74; chevrons 50 18 30 90
+
+# ---- Level 1 ----
+alarm | gold | ringing-bell
+animal-friendship | pink | paw-heart
+bane | purple | flared-cross; slash
+bless | gold | flared-cross
+burning-hands | fire | flames 50 32 72; =hand 26 76 44; =~hand 74 76 44
+charm-person | pink | eye 50 56 92; spiral 50 57 34; rays-top 50 40 104
+color-spray | pink | hand 50 74 50; rays-top 50 46 130; rays-top 50 66 130
+command | pink | crown 50 24 46; bust 50 70 60
+comprehend-languages | arcane | open-book 50 58 86; sparkle 50 16 28
+create-or-destroy-water | cold | drop 50 36 66; ripple 50 64 96
+cure-wounds | heal | cross; sparkle 50 50 56
+detect-evil-and-good | arcane | scan; ~feathered-wing 30 50 42; bat-wing 70 50 42
+detect-magic | arcane | scan; magic-swirl 50 50 62
+detect-poison-and-disease | arcane | scan; skull-crossed-bones 50 50 58
+disguise-self | arcane | domino-mask
+divine-favor | holy | =open-palm 36 68 56; beams-corner
+entangle | pink | curling-vines
+expeditious-retreat | arcane | wingfoot 62 36 66; zigzag 44 66 84
+faerie-fire | purple | butterfly 50 52 76; sparkle 16 18 26; sparkle 84 18 26; sparkle 50 10 18
+false-life | heal | heart 50 52 52; crown-of-thorns
+feather-fall | arcane | feather
+find-familiar | tan | raven
+floating-disk | arcane | disc3d 50 46 92; arrow-up 50 86 24; arrow-up 24 82 18; arrow-up 76 82 18
+fog-cloud | pink | fog
+goodberry | tan | raspberry
+grease | acid | pig
+guiding-bolt | holy | burst 60 64 66; streaks 24 22 60 45; streaks 40 10 40 45
+healing-word | heal | cross 62 50 72; streaks 18 50 60
+hellish-rebuke | fire | pointing 44 58 78; flame 80 28 44
+heroism | gold | strong-man 50 52 92
+hideous-laughter | pink | drama-masks
+hunters-mark | purple | skull 50 62 76; arrow-down 50 14 36
+identify | arcane | magnifying-glass; sparkle 40 38 40
+illusory-script | arcane | scroll-unfurled
+inflict-wounds | green | bleeding-wound
+jump | arcane | jump-across 54 42 84; spikes 26 84 40
+longstrider | arcane | run 60 50 80; streaks 18 50 62
+mage-armor | gold | breastplate
+magic-missile | red | fletch 40 40 78; crescent 60 58 76 170
+protection-from-evil-and-good | gold | ring; ~feathered-wing 34 50 42; bat-wing 66 50 42
+purify-food-and-drink | heal | water-drop 50 50 84; plus 50 60 36
+sanctuary | gold | fan 50 34 100; bust 50 74 44
+shield | gold | shield 60 54 86; fletch 28 34 60
+shield-of-faith | gold | shield; rays-long 50 48 60; disc 50 48 44
+silent-image | arcane | spectre 50 50 88
+sleep | pink | lashes
+speak-with-animals | heal | bust 26 56 60; wolf-head 72 50 56
+thunderwave | violet | crescent 40 52 88; crescent 60 52 60; crescent 74 52 34
+unseen-servant | arcane | lined-man 46 54 88; dashes
+
+# ---- Level 2 ----
+acid-arrow | acid | arrow 44 44 88; drop 80 76 36
+aid | heal | star8
+alter-self | arcane | duality-mask
+animal-messenger | tan | dove 50 44 84; envelope 72 80 34
+arcane-lock | arcane | frame; padlock 50 50 52
+arcanists-magic-aura | arcane | aura
+augury | arcane | crystal-ball
+barkskin | gold | hand 50 50 94; leaf-skeleton 46 62 38
+blindness-deafness | purple | eye 50 60 90; rays-top 50 42 104; slash 50 58 70
+blur | gold | chevrons
+branding-smite | holy | sword 50 50 80; burst6 20 24 30; burst6 80 24 30; burst6 20 74 30; burst6 80 74 30
+calm-emotions | gold | meditation 50 60 76; waves2 50 16 60
+continual-flame | arcane | candle-flame 50 56 80; rays-top 50 46 108
+darkness | cold | triskele
+darkvision | cold | beast-eye
+detect-thoughts | arcane | scan; brain 50 50 54
+enhance-ability | gold | fist 50 40 70; mountain 50 84 44
+enlarge-reduce | arcane | man 50 50 46; arrows-v
+enthrall | pink | head; spiral 50 36 40
+find-steed | tan | horse-head
+find-traps | arcane | scan; mantrap 50 50 62
+flame-blade | fire | flame 62 36 70 45; sword 34 68 56 45
+flaming-sphere | fire | flame-ring; ring 50 62 66
+gentle-repose | heal | coffin 50 54 76; plus 50 50 36
+gust-of-wind | arcane | wind
+heat-metal | fire | sword 50 56 78 180; flames 50 34 92
+hold-person | pink | box; man 50 50 62
+invisibility | arcane | lined-man
+knock | arcane | door; sparkle 50 56 48
+lesser-restoration | heal | flask
+levitate | arcane | bust 50 28 50; arrow-up 50 70 36; ground
+locate-animals-or-plants | arcane | scan; paw 50 50 50
+locate-object | arcane | scan; key 50 50 54
+magic-mouth | arcane | lips 50 54 80; rays-top 50 34 96
+magic-weapon | gold | sword 50 50 86 45; rays-wide; sparkle 20 24 24; sparkle 82 78 24
+mirror-image | gold | bust 50 32 48; bust 24 70 42; bust 76 70 42
+misty-step | arcane | leather-boot 42 40 72; waves2 60 78 74
+moonbeam | holy | crescent 50 50 48; rays
+pass-without-trace | gold | trace; streaks 8 34 22; streaks 92 34 22; streaks 18 74 26; streaks 82 74 26
+prayer-of-healing | heal | prayer 50 42 80; ripple 50 60 96
+protection-from-poison | gold | shield; skull-crossed-bones 50 46 54
+ray-of-enfeeblement | purple | back-pain 50 50 92
+rope-trick | arcane | ladder 50 58 80; disc3d 50 14 60
+scorching-ray | fire | rays3
+see-invisibility | arcane | eye 50 58 92; lined-man 50 58 38; rays-top 50 38 104
+shatter | violet | broken-skull 56 48 80; crescent 20 70 56 20
+silence | purple | ring-in 50 50 80; diamond 50 50 96; disc
+spider-climb | arcane | masked-spider
+spike-growth | red | spikes; spikes 50 72 60
+spiritual-weapon | tan | sword 50 42 84 180; spikes 50 80 52
+suggestion | pink | convince
+warding-bond | gold | shield 50 50 60; link 12 62 40 -20; link 88 38 40 -20
+web | tan | web
+zone-of-truth | gold | ring; scales 50 50 62
+
+# ---- Level 3 ----
+animate-dead | tan | raise-skeleton
+bestow-curse | purple | rune
+blink | arcane | man 46 46 62; crescent 56 56 92 130; sparkle 84 22 26
+call-lightning | storm | bolt 60 42 80; burst6 26 82 40; bolt 20 24 44 -20; bolt 88 78 38 40
+clairvoyance | arcane | eye 50 56 92; disc 50 56 92; rays-top 50 34 100; iris 50 56 60
+conjure-animals | tan | wolf-head 36 34 60; bear-head 68 68 56
+counterspell | pink | crescent 34 50 80; crescent 66 50 80 180; burst6 20 60 28; burst6 80 40 28; sparkle 62 14 24
+create-food-and-water | tan | bread 34 62 60; drop 76 46 52
+daylight | arcane | ring 50 50 66; rays-wide
+dispel-magic | arcane | magic-swirl 50 50 84; slash
+fear | pink | screaming
+fireball | fire | swirl 44 58 78; ring 44 58 34; flames 74 24 46 45
+fly | arcane | icarus
+gaseous-form | gold | man 34 46 78; waves 70 52 56
+glyph-of-warding | white | glyph
+haste | gold | sprint 60 50 80; streaks 16 50 60
+hypnotic-pattern | pink | spiral-ring
+lightning-bolt | storm | bolt 50 50 104 -8
+magic-circle | gold | ring; ring 50 50 70; sparkle 62 34 26; sparkle 40 60 22; sparkle 88 86 22
+major-image | arcane | dragon-head 50 52 82; dashes 50 50 106
+mass-healing-word | heal | cross 44 22 40; cross 74 50 40; cross 44 78 40; streaks 14 24 30; streaks 22 52 40; streaks 14 80 30
+meld-into-stone | tan | stones; =man 50 64 50
+nondetection | gold | sight-disabled
+phantom-steed | arcane | horse-head 56 50 80; streaks 14 50 50
+plant-growth | pink | three-leaves
+protection-from-energy | gold | shield; star8 50 46 48
+remove-curse | arcane | rune 50 50 88; slash 50 50 100; slash 50 50 100 90
+revivify | heal | cross; man 50 52 60
+sending | arcane | paper-plane
+sleet-storm | pink | snow 24 26 40; snow 72 24 48; snow 50 56 36; snow 22 80 34; snow 78 76 42
+slow | pink | hourglass
+speak-with-dead | arcane | bust 24 54 58; skull 74 46 50
+speak-with-plants | heal | bust 26 56 60; three-leaves 74 48 46
+spirit-guardians | holy | angel-wings 50 40 92; sword 50 62 64 180
+stinking-cloud | acid | smoke 50 36 74; puddle 50 64 80
+tiny-hut | tan | dome; door 50 70 34
+tongues | arcane | conversation 50 58 80; sparkle 50 14 28
+vampiric-touch | green | bestial-fangs 50 26 66; hand 50 72 56
+water-breathing | cold | double-fish 50 34 60; waves 50 72 80
+water-walk | cold | footprint 50 34 60; waves 50 74 84
+wind-wall | arcane | wind 50 28 60; wind 50 74 60
+
+# ---- Level 4 ----
+arcane-eye | arcane | ring-in; eye 50 50 66; disc; target 50 50 108 45
+banishment | pink | pointing 46 52 90; burst6 84 24 30
+black-tentacles | pink | floating-tentacles
+blight | green | dead-wood
+compulsion | pink | spiral 50 26 48; footsteps 50 74 52
+confusion | pink | head; question 50 46 54
+conjure-minor-elementals | tan | flame 50 26 52; imp-laugh 50 66 64
+conjure-woodland-beings | tan | woman-elf-face
+control-water | cold | big-wave
+death-ward | gold | skull 50 50 62; dashes 50 50 108
+dimension-door | arcane | doors
+divination | arcane | crystal-ball 50 56 80; rays-top 50 36 104
+dominate-beast | pink | wolf-head
+fabricate | arcane | anvil-impact
+faithful-hound | tan | hound
+fire-shield | fire | shield 50 60 72; flame-ring 50 46 104
+freedom-of-movement | gold | leather-boot 50 50 58; arrows-4 50 50 104
+giant-insect | tan | scorpion
+greater-invisibility | arcane | lined-man 50 50 104; dashes
+guardian-of-faith | gold | shield; sword 50 50 70 180
+hallucinatory-terrain | arcane | mountain; fog 50 28 40
+ice-storm | cold | shards; sparkle 14 20 20; sparkle 84 18 20
+irresistible-dance | pink | man 38 58 80 -10; musical-notes 78 26 44
+locate-creature | arcane | scan; man 50 50 60
+phantasmal-killer | purple | spectre 50 42 80; spikes 50 78 70
+polymorph | pink | sheep 50 58 78; sparkle 18 18 26; sparkle 82 16 26
+private-sanctum | gold | guarded-tower
+resilient-sphere | pink | ring; man 50 50 62
+secret-chest | tan | locked-chest
+stone-shape | tan | stone-block 50 60 70; sparkle 80 18 28
+stoneskin | gold | hand 50 50 96; crack 46 66 46
+wall-of-fire | fire | flames 50 28 76; flames 24 72 64; flames 76 72 64
+
+# ---- Level 5 ----
+animate-objects | arcane | sword 34 48 70 -20; candle-holder 72 56 54; sparkle 54 14 24
+antilife-shell | green | dome 50 46 92; heart 50 62 34; slash 50 62 40
+arcane-hand | arcane | fist 50 50 84; rays-wide
+awaken | arcane | tree-face
+cloudkill | acid | skull 50 40 76; fog 50 72 70
+commune | holy | prayer 50 60 76; rays-top 50 46 112
+commune-with-nature | heal | tree-roots
+cone-of-cold | cold | fan 50 44 112; snow 50 34 28; snow 34 66 28; snow 66 66 28; ripple 50 64 94
+conjure-elemental | tan | rock-golem
+contact-other-plane | purple | brain-tentacle
+contagion | purple | skull 50 50 46; target 50 50 108; target 50 50 108 45
+creation | arcane | cubeforce 50 50 84
+dispel-evil-and-good | gold | ~feathered-wing 30 62 52; bat-wing 70 36 52; slash
+dominate-person | pink | puppet 50 56 84
+dream | pink | night-sleep
+flame-strike | fire | flames 50 62 84; streaks 38 20 50 90; streaks 58 20 50 90; ripple 50 72 94
+geas | pink | crossed-chains
+greater-restoration | heal | flask 50 54 88; sparkle 50 70 34; sparkle 18 22 26; sparkle 82 22 26
+hallow | holy | holy-symbol
+hold-monster | pink | box; minotaur 50 52 60
+insect-plague | red | bee 30 28 52; bee 74 46 42; bee 34 76 40
+legend-lore | arcane | book-aura
+mass-cure-wounds | heal | cross 50 42 74; cross 22 66 40; cross 78 66 40; sparkle 50 42 36
+mislead | arcane | bust 34 56 64; lined-man 76 54 72
+modify-memory | pink | head; backward-time 50 36 38
+passwall | arcane | bricks; =door 50 60 56
+planar-binding | pink | imprisoned
+raise-dead | heal | tombstone 50 64 66; rays-top 50 44 104
+reincarnate | heal | leaf-swirl
+scrying | arcane | crystal-ball 50 54 88; eye 50 38 34
+seeming | arcane | domino-mask 50 20 56; domino-mask 50 50 56; domino-mask 50 80 56
+telekinesis | pink | man 50 34 64 60; streaks 34 80 34 90; streaks 66 80 34 90
+telepathic-bond | pink | brain 24 50 42; brain 76 50 42; waves2 50 20 40; waves2 50 80 40
+teleportation-circle | arcane | ring; rune 50 50 64; dashes 50 50 78
+tree-stride | heal | tree-door
+wall-of-force | arcane | bricks; sparkle 50 52 60
+wall-of-stone | tan | stones
+
+# ---- Level 6 ----
+blade-barrier | red | spinning-blades
+chain-lightning | storm | bolts
+circle-of-death | green | skull 50 50 52; burst
+conjure-fey | tan | unicorn
+contingency | arcane | hourglass 34 50 66; magic-swirl 74 54 50
+create-undead | tan | ribcage 50 74 56; skull 50 28 50
+disintegrate | red | disintegrate
+eyebite | pink | eye; skull 50 51 32; rays-top 50 30 106
+find-the-path | arcane | treasure-map
+flesh-to-stone | pink | medusa-head
+forbiddance | gold | ring; crossed-swords 50 50 60
+freezing-sphere | cold | ring 50 46 94; snow 34 32 32; snow 66 32 32; snow 34 62 32; snow 66 62 32; ripple 50 76 70
+globe-of-invulnerability | gold | dome
+guards-and-wards | gold | castle 50 50 84; shield 78 78 36
+harm | green | cracked-cross
+heal | heal | cross
+heroes-feast | tan | jeweled-chalice 30 48 64; roast-chicken 70 66 54
+instant-summons | arcane | gems 50 60 60; rays-top 50 40 110
+magic-jar | pink | jar; =bust 50 60 36
+mass-suggestion | pink | conversation 50 34 64; bust 20 80 34; bust 50 80 34; bust 80 80 34
+move-earth | tan | earth-crack
+planar-ally | tan | angel-outfit
+programmed-illusion | arcane | spectre 42 46 72; hourglass 78 76 38
+sunbeam | holy | burst 66 34 64; ~slash 26 74 46
+transport-via-plants | heal | oak 50 50 88; dashes 50 50 108
+true-seeing | arcane | eye 50 58 92; iris-rays 50 58 92; iris 50 58 104; rays-top 50 38 104
+wall-of-ice | cold | ice-wall
+wall-of-thorns | tan | brambles
+wind-walk | arcane | bust 50 24 42; bust 24 60 42; bust 76 60 42; wave-low
+word-of-recall | arcane | church 50 60 72; rays-top 50 34 104
+
+# ---- Level 7 ----
+arcane-sword | arcane | sword 50 50 88 45; dashes 50 50 106
+conjure-celestial | holy | pegasus
+delayed-blast-fireball | fire | flame-ring 50 46 100; hourglass 50 62 38
+divine-word | holy | shouting 42 54 76; sparkle 80 24 40
+etherealness | arcane | ghost
+finger-of-death | green | pointing 46 58 80; skull 80 22 38
+fire-storm | fire | burning-meteor 28 28 50; burning-meteor 72 24 44; flames 50 72 80
+forcecage | arcane | bars
+magnificent-mansion | arcane | castle 50 56 70; rays-top 50 34 104
+mirage-arcane | arcane | palm-tree 50 46 70; waves2 50 82 80
+plane-shift | arcane | magic-portal
+prismatic-spray | white | prism
+project-image | arcane | bust 26 60 56; lined-man 74 46 72
+regenerate | heal | heart 50 50 46; swirl
+resurrection | heal | ankh 50 50 70; rays-wide
+reverse-gravity | arcane | man 50 44 64 180; arrow-up 14 60 34; arrow-up 86 60 34; ground
+sequester | arcane | hidden
+simulacrum | cold | bust 30 54 64; =bust 72 54 64; snow 72 14 24
+symbol | white | ring; pentacle 50 50 78
+teleport | arcane | man 50 50 56; swirl 50 50 104
+
+# ---- Level 8 ----
+animal-shapes | tan | stag-head
+antimagic-field | gold | ring; magic-swirl 50 50 60; slash 50 50 80
+antipathy-sympathy | pink | magnet
+clone | arcane | bust 28 54 64; bust 72 54 64
+control-weather | storm | sun-cloud 50 34 66; bolt 34 76 38; rays-down 66 80 44
+demiplane | arcane | door 50 50 90; orbital 50 58 46
+dominate-monster | pink | minotaur 50 58 72; crown 50 12 34
+earthquake | tan | crack 50 54 88
+feeblemind | purple | brain 50 50 80; crack 50 50 84
+glibness | pink | talk
+holy-aura | holy | man 50 54 64; ring 50 50 100; rays 50 50 100
+incendiary-cloud | fire | cloud 50 28 78; flames 50 74 60
+maze | arcane | maze
+mind-blank | gold | head; ring-in 50 40 50; slash 50 40 40
+power-word-stun | pink | shouting 36 56 72; burst6 82 28 44
+sunburst | holy | sun 50 50 64; rays-wide
+
+# ---- Level 9 ----
+astral-projection | arcane | man 50 64 60; lined-man 50 28 50; sparkle 16 20 24; sparkle 84 20 24
+foresight | arcane | eye 50 60 92; hourglass 50 60 36; rays-top 50 40 104
+gate | arcane | doors; dashes 50 50 112
+imprisonment | pink | manacles
+mass-heal | heal | cross 50 26 50; cross 24 70 46; cross 76 70 46
+meteor-swarm | fire | burning-meteor 28 26 54; burning-meteor 74 22 46; burning-meteor 26 74 46; burning-meteor 72 68 58
+power-word-kill | pink | shouting 34 58 70; skull 78 34 48
+prismatic-wall | white | prism 50 28 56; bricks 50 74 56
+shapechange | tan | dragon-head 62 40 66; bust 24 70 50
+storm-of-vengeance | storm | cloud 50 28 78; bolt 26 74 46; bolt 54 78 46; bolt 80 74 46
+time-stop | arcane | stopwatch
+true-polymorph | pink | dragon-head 64 60 60; sheep 26 30 46; sparkle 74 16 26
+true-resurrection | heal | angel-wings 50 50 100; ankh 50 50 56
+weird | purple | spectre 50 44 60; spectre 20 64 42; ~spectre 80 64 42
+wish | arcane | magic-lamp 50 64 80; sparkle 50 18 34; sparkle 80 26 22
+
+# ---- Popular spells outside the free rules, for spells the user adds ----
+arcane-gate | arcane | frame; door 50 52 48
+armor-of-agathys | cold | breastplate; snow 50 52 44
+arms-of-hadar | green | man 62 54 76; spiral 20 24 34; spiral 16 56 32; spiral 24 84 26
+banishing-smite | pink | sword 50 24 70 90; pointing 52 68 60
+beacon-of-hope | holy | man 50 54 70; rays-wide
+blade-ward | gold | ring; hand 50 52 66
+blinding-smite | holy | sword 30 34 62 -45; eye 66 66 54; beams-corner
+booming-blade | violet | sword 50 50 84 180; ring-in 50 50 80; dashes
+chromatic-orb | white | ring; ring-in 54 54 86; disc 60 56 70
+cloud-of-daggers | red | plain-dagger 50 24 42; plain-dagger 24 72 42; plain-dagger 76 72 42; ring 50 24 48; ring 24 72 48; ring 76 72 48
+compelled-duel | pink | crossed-swords 50 50 84
+conjure-barrage | red | arrow-down 18 26 30 -45; arrow-down 48 20 30 -45; arrow-down 78 24 30 -45; arrow-down 28 60 30 -45; arrow-down 58 54 30 -45; arrow-down 84 62 30 -45; arrow-down 50 86 30 -45
+crown-of-madness | pink | crown 50 46 80; spikes 50 74 60
+crusaders-mantle | holy | angel-wings 50 52 100; rays-top 50 30 104
+danse-macabre | tan | daemon-skull
+destructive-wave | violet | man 50 60 64; crescent 24 44 60; crescent 76 44 60 180
+dissonant-whispers | purple | psychic-waves
+elemental-weapon | gold | sword 50 50 90; flame 18 28 34; bolt 82 26 36; snow 82 74 32; drop 18 74 32
+ensnaring-strike | red | arrow 50 50 92 90; lasso 50 50 88
+feign-death | gold | eye 50 56 92; plus 50 56 34 45; rays-top 50 34 104
+friends | pink | shaking-hands
+grasping-vine | tan | spiral; sparkle 88 14 20
+hail-of-thorns | red | dart 70 26 46; dart 30 34 46; dart 62 66 46; dart 24 76 40
+hex | purple | heart; web 50 48 56
+hunger-of-hadar | cold | swirl; swirl 50 50 50 60
+ice-knife | cold | sword 46 54 88 45; sparkle 22 22 28; sparkle 80 74 24
+lightning-arrow | storm | arrow 46 54 88; bolt 22 30 46 30; bolt 76 74 46 30
+phantasmal-force | purple | spectre 50 58 80; rays-top 50 42 112
+ray-of-sickness | acid | back-pain 50 56 84; rays-down 50 14 100
+searing-smite | red | sword 50 50 88 45; burst6 28 30 46; burst6 74 72 46
+shadow-blade | purple | sword 50 50 96 45; smoke 30 70 46
+staggering-smite | purple | sword 24 30 56 -20; back-pain 62 58 78
+thorn-whip | red | thorn-spiral
+thunderous-smite | violet | sword 50 50 84 45; crescent 34 36 66 60; crescent 66 64 66 240
+toll-the-dead | green | bell; skull 50 50 36
+witch-bolt | storm | bolt-arrow
+wrathful-smite | purple | sword 26 44 78; bust 70 66 56; rays-top 70 56 60
+
+# ---- Fallbacks for other spells, by damage type or school ----
+type-acid | acid | drop
+type-cold | cold | snow
+type-fire | fire | flame
+type-force | violet | burst
+type-lightning | storm | bolt
+type-necrotic | green | skull
+type-poison | acid | poison-bottle
+type-psychic | pink | brain
+type-radiant | holy | sun
+type-thunder | violet | chevrons
+type-weapon | red | crossed-swords
+type-heal | heal | cross
+type-other | arcane | spell-book

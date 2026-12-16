@@ -2,6 +2,13 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 1.4.0 - 2026-12-16
+
+### Added
+- Spell bar under the dice table: one click opens a spell, ready to roll.
+- An icon for every spell, also in the spell list and the spell picker.
+- Icons for popular spells outside the free rules, used when you add a spell with that name. Other spells of your own get an icon for their damage type.
+
 ## 1.3.0 - 2026-12-16
 
 ### Added

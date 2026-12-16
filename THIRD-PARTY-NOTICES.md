@@ -37,3 +37,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Spell icons
+
+The icons in `public/spell-icons` are drawn for this app. Many of them use shapes by Lorc,
+Delapouite, Sbed, Skoll and Cathelineau from https://game-icons.net, licensed under the Creative
+Commons Attribution 3.0 License available at https://creativecommons.org/licenses/by/3.0/. The
+shapes were recoloured, outlined, combined with other shapes and placed on a stone background.

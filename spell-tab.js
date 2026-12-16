@@ -11,6 +11,7 @@ import {
   rollFormulaAt,
   saveSpellbook,
   scaleLevel,
+  spellIcon,
   spellNumbers,
   toInteger,
   valueAt,
@@ -18,8 +19,12 @@ import {
 
 const byId = (id) => document.getElementById(id);
 
-/** Builds the Spells tab. `roll` throws dice, `showMessage` writes to the Latest Roll box. */
-export async function createSpellTab({ roll, showMessage }) {
+/**
+ * Builds the Spells tab and the spell bar. `roll` throws dice, `showMessage` writes
+ * to the Latest Roll box, and `showTab` brings the Spells tab to the front.
+ */
+export async function createSpellTab({ roll, showMessage, showTab }) {
+  const bar = byId("spellBar");
   const panel = byId("spellsPanel");
   const picker = byId("spellPicker");
   const pickerList = byId("spellPickerList");
@@ -74,6 +79,32 @@ export async function createSpellTab({ roll, showMessage }) {
     const spells = allSpells().filter((spell) => known.has(spell.id));
     const openSpell = spells.find((spell) => spell.id === openSpellId);
     panel.replaceChildren(...(openSpell ? castView(openSpell) : [listView(spells)]));
+    renderBar(spells);
+  }
+
+  function renderBar(spells) {
+    bar.hidden = spells.length === 0;
+    const { scrollLeft, scrollTop } = bar;
+    bar.replaceChildren(...spells.map((spell, i) => {
+      const dice = diceSummary(spell);
+      const button = el("button", {
+        type: "button",
+        className: "bar-spell",
+        title: `${spell.name}\n${levelName(spell.level)}${dice ? `, ${dice}` : ""}`,
+        ariaLabel: `${spell.name}, ${levelName(spell.level)}`,
+        ariaPressed: String(spell.id === openSpellId),
+        onclick: () => {
+          showTab();
+          open(spell.id);
+        },
+      }, iconImage(spell));
+      if (spell.level > 0) {
+        button.append(el("small", { textContent: spell.level }));
+      }
+      button.classList.toggle("is-new-level", i > 0 && spells[i - 1].level !== spell.level);
+      return button;
+    }));
+    bar.scrollTo(scrollLeft, scrollTop);
   }
 
   function listView(spells) {
@@ -89,6 +120,7 @@ export async function createSpellTab({ roll, showMessage }) {
         list.append(el("h3", { textContent: level === 0 ? "Cantrips" : levelName(level) }));
       }
       list.append(el("button", { type: "button", className: "spell-row", onclick: () => open(spell.id) },
+        iconImage(spell),
         el("span", { textContent: spell.name }),
         el("small", { textContent: diceSummary(spell) })));
     }
@@ -127,6 +159,7 @@ export async function createSpellTab({ roll, showMessage }) {
     const view = [
       el("div", { className: "spell-title" },
         el("button", { type: "button", className: "small-btn", textContent: "Back", onclick: () => open("") }),
+        iconImage(spell),
         el("strong", { textContent: spell.name })),
       el("p", { className: "spell-meta", textContent: metaText(spell) }),
     ];
@@ -239,7 +272,7 @@ export async function createSpellTab({ roll, showMessage }) {
     const checkbox = el("input", { type: "checkbox", checked: isKnown, onchange: () => setKnown(spell.id, checkbox.checked) });
     const details = [levelName(spell.level), spell.isCustom ? "My own spell" : spell.classes.join(", ")].join(" · ");
     const row = el("div", { className: "picker-row" },
-      el("label", {}, checkbox,
+      el("label", {}, checkbox, iconImage(spell),
         el("span", {}, el("strong", { textContent: spell.name }), el("small", { textContent: details }))),
       el("small", { className: "picker-dice", textContent: diceSummary(spell) }));
     if (spell.isCustom) {
@@ -399,6 +432,16 @@ function readSpellDice(value) {
     return { error: "Spell dice cannot be subtracted." };
   }
   return { formula: parsed.normalized };
+}
+
+function iconImage(spell) {
+  const { src, fallback } = spellIcon(spell);
+  const image = el("img", { className: "spell-icon", alt: "", loading: "lazy", draggable: false });
+  image.addEventListener("error", () => {
+    image.src = fallback;
+  }, { once: true });
+  image.src = src;
+  return image;
 }
 
 function metaText(spell) {

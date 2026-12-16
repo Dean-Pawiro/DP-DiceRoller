@@ -361,7 +361,6 @@ async function savePresetFromForm() {
 
 function bindTabs() {
   const tabs = [...document.querySelectorAll('[role="tab"]')];
-  let spellTab = null;
 
   const select = (name) => {
     for (const tab of tabs) {
@@ -372,13 +371,14 @@ function bindTabs() {
     editPresetsBtn.hidden = name !== "weapons";
     byId("spellActions").hidden = name !== "spells";
     updateSettings({ tab: name });
-    if (name === "spells") {
-      spellTab ||= createSpellTab({ roll: runFormula, showMessage });
-    }
   };
 
   tabs.forEach((tab) => tab.addEventListener("click", () => select(tab.dataset.tab)));
   select(settings.tab);
+
+  // The dice table gets smaller when the spell bar shows. The dice engine only listens to the window.
+  new ResizeObserver(() => window.dispatchEvent(new Event("resize"))).observe(byId("arena"));
+  createSpellTab({ roll: runFormula, showMessage, showTab: () => select("spells") });
 }
 
 // ---- Settings ----

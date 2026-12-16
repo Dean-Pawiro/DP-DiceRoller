@@ -2,6 +2,7 @@ import { combineFormulas, parseFormula, signed } from "./formula.js";
 import { createSyncedStore } from "./synced-store.js";
 
 const CANTRIP_STEPS = [1, 5, 11, 17];
+const ICON_TYPES = ["acid", "cold", "fire", "force", "lightning", "necrotic", "poison", "psychic", "radiant", "thunder"];
 export const MAX_SLOT = 9;
 export const SAVES = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
 export const DEFAULT_STATS = { characterLevel: 1, modifier: 0, itemBonus: 0 };
@@ -100,6 +101,20 @@ export function rollFormulaAt(roll, level, stats) {
 
 export function hasDice(formula) {
   return parseFormula(formula).ok;
+}
+
+/** The icon of a spell, and one for its damage type for spells that have no icon of their own. */
+export function spellIcon(spell) {
+  const name = spell.isCustom ? toSlug(spell.name) : spell.id;
+  const { kind, type = "" } = spell.rolls?.[0] || {};
+  const typeName = kind === "heal" ? "heal" : ICON_TYPES.find((entry) => type.toLowerCase().includes(entry));
+  const weapon = kind === "damage" ? "weapon" : "other";
+  return { src: `/spell-icons/${name || "none"}.webp`, fallback: `/spell-icons/type-${typeName || weapon}.webp` };
+}
+
+/** "Hunter's Mark" becomes "hunters-mark". */
+function toSlug(name) {
+  return name.toLowerCase().replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 export function levelName(level) {
