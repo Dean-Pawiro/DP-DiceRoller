@@ -2,6 +2,14 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 1.5.0 - 2026-12-16
+
+### Added
+- Double-click a spell in the spell bar to roll it right away.
+
+### Changed
+- The spell icons have no background any more, so the table shows behind them.
+
 ## 1.4.0 - 2026-12-16
 
 ### Added

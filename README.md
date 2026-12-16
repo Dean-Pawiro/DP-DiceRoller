@@ -21,7 +21,7 @@ You need [Node.js](https://nodejs.org/) 20.19+ or 22.12+ and [Python](https://ww
 - A natural 20 or natural 1 on a single d20 plays an animation. Click or press a key to skip it.
 - Set the volume and dice colour at the top of the table. The last 20 rolls are listed under **History**.
 - Open the **Spells** tab, press **Stats** to enter your level and spellcasting modifier, and **Choose** to pick your spells. Click a spell, choose the level to cast it at, and roll. Spells that are not in the free rules can be added with **Add my own**. Your spells are saved in `spellbook.json`.
-- The **spell bar** under the dice table shows your spells as icons. Click one to open it, then roll.
+- The **spell bar** under the dice table shows your spells as icons. Click one to open it, or double-click to roll it right away.
 - Click **Edit** and then a preset to change it. Presets are saved in `presets.json`.
 - Right-click the tray icon for **Open** and **Quit**.
 

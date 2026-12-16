@@ -47,6 +47,7 @@ export async function createSpellTab({ roll, showMessage, showTab }) {
 
   const slots = new Map();
   let openSpellId = "";
+  let barContent = "";
   let editedCustomId = "";
 
   bindPicker();
@@ -79,10 +80,22 @@ export async function createSpellTab({ roll, showMessage, showTab }) {
     const spells = allSpells().filter((spell) => known.has(spell.id));
     const openSpell = spells.find((spell) => spell.id === openSpellId);
     panel.replaceChildren(...(openSpell ? castView(openSpell) : [listView(spells)]));
-    renderBar(spells);
+    renderBar(spells, openSpell);
   }
 
-  function renderBar(spells) {
+  function renderBar(spells, openSpell) {
+    // Opening a spell keeps the same buttons, or the second click of a double-click would be lost.
+    const content = JSON.stringify(spells.map((spell) => [spell.id, spell.name, spell.level, diceSummary(spell), spellIcon(spell)]));
+    if (content !== barContent) {
+      barContent = content;
+      fillBar(spells);
+    }
+    for (const button of bar.children) {
+      button.ariaPressed = String(button.dataset.id === openSpell?.id);
+    }
+  }
+
+  function fillBar(spells) {
     bar.hidden = spells.length === 0;
     const { scrollLeft, scrollTop } = bar;
     bar.replaceChildren(...spells.map((spell, i) => {
@@ -90,14 +103,16 @@ export async function createSpellTab({ roll, showMessage, showTab }) {
       const button = el("button", {
         type: "button",
         className: "bar-spell",
-        title: `${spell.name}\n${levelName(spell.level)}${dice ? `, ${dice}` : ""}`,
+        title: `${spell.name}\n${levelName(spell.level)}${dice ? `, ${dice}\nDouble-click to roll` : ""}`,
         ariaLabel: `${spell.name}, ${levelName(spell.level)}`,
-        ariaPressed: String(spell.id === openSpellId),
         onclick: () => {
           showTab();
           open(spell.id);
         },
+        // The first button is the attack, or the damage or healing for spells without one.
+        ondblclick: () => panel.querySelector(".spell-roll")?.click(),
       }, iconImage(spell));
+      button.dataset.id = spell.id;
       if (spell.level > 0) {
         button.append(el("small", { textContent: spell.level }));
       }

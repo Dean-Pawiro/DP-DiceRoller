@@ -276,12 +276,9 @@ def draw_icon(number, colour, layers, shapes, used):
     colours = COLOURS[colour]
     sharp, glow = zip(*(draw_layer(layer, colours, shapes, used) for layer in layers))
     return f"""<svg viewBox="0 0 100 100"><defs>
-<filter id="s{number}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".055 .08" numOctaves="4" seed="{number % 7 + 3}"/><feDiffuseLighting surfaceScale="5" diffuseConstant="1" lighting-color="#7a6350"><feDistantLight azimuth="235" elevation="50"/></feDiffuseLighting></filter>
-<radialGradient id="v{number}" r=".72"><stop offset=".3" stop-color="#0a0706" stop-opacity=".35"/><stop offset="1" stop-color="#0a0706" stop-opacity=".88"/></radialGradient>
-<radialGradient id="b{number}"><stop offset="0" stop-color="{colours[1]}" stop-opacity=".3"/><stop offset="1" stop-color="{colours[2]}" stop-opacity="0"/></radialGradient>
+<filter id="d{number}" x="-30%" y="-30%" width="160%" height="160%"><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 0"/><feGaussianBlur stdDeviation="2.4"/></filter>
 <filter id="f{number}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter></defs>
-<rect width="100" height="100" filter="url(#s{number})"/><rect width="100" height="100" fill="url(#v{number})"/><rect width="100" height="100" fill="url(#b{number})"/>
-<g transform="translate(10 10) scale(.8)" stroke-linejoin="round" stroke-linecap="round"><g opacity=".75" filter="url(#f{number})">{"".join(glow)}</g>{"".join(sharp)}</g></svg>"""
+<g transform="translate(7 7) scale(.86)" stroke-linejoin="round" stroke-linecap="round"><g filter="url(#d{number})">{"".join(glow)}</g><g opacity=".75" filter="url(#f{number})">{"".join(glow)}</g>{"".join(sharp)}</g></svg>"""
 
 
 def main():
@@ -295,16 +292,16 @@ def main():
     used = set()
     drawings = [draw_icon(i, *icon, shapes, used) for i, icon in enumerate(icons.values())]
     rows = math.ceil(len(icons) / COLUMNS)
-    page = (f'<!DOCTYPE html><style>*{{margin:0}}body{{display:grid;grid-template-columns:repeat({COLUMNS},{SIZE}px);background:#000}}'
+    page = (f'<!DOCTYPE html><style>*{{margin:0}}body{{display:grid;grid-template-columns:repeat({COLUMNS},{SIZE}px)}}'
             f'svg{{width:{SIZE}px;height:{SIZE}px;display:block}}</style>{"".join(drawings)}')
 
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         html, png = Path(folder, "icons.html"), Path(folder, "icons.png")
         html.write_text(page, "utf-8")
-        subprocess.run([str(EDGE), "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={folder}/profile",
+        subprocess.run([str(EDGE), "--headless=new", "--disable-gpu", "--hide-scrollbars", "--default-background-color=00000000", f"--user-data-dir={folder}/profile",
                         f"--window-size={COLUMNS * SIZE},{rows * SIZE}", f"--screenshot={png}", html.as_uri()],
                        check=True, capture_output=True, timeout=180)
-        sheet = Image.open(io.BytesIO(png.read_bytes())).convert("RGB")
+        sheet = Image.open(io.BytesIO(png.read_bytes())).convert("RGBA")
 
     output.mkdir(parents=True, exist_ok=True)
     for old in output.glob("*.webp"):

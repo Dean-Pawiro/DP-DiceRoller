@@ -583,8 +583,6 @@ body {
   padding: 8px 10px;
   overflow-y: auto;
   scrollbar-width: thin;
-  border-top: 1px solid var(--border);
-  background: var(--panel-strong);
 }
 
 .bar-spell {
@@ -592,11 +590,11 @@ body {
   flex: none;
   width: 52px;
   height: 52px;
-  border: 1px solid rgba(217, 165, 84, 0.4);
+  border: 1px solid transparent;
   border-radius: 8px;
   padding: 0;
   overflow: hidden;
-  background: #000;
+  background: none;
   cursor: pointer;
 }
 
