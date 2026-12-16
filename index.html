@@ -14,72 +14,92 @@
     <main class="layout-shell">
       <aside class="sidebar" aria-label="Dice controls">
         <header class="title-block">
-          <div class="brand-row">
-            <img class="brand-icon" src="assets/icons/Dice-Icon.png" alt="Dice Roller icon" />
-            <div>
-              <p class="eyebrow">Arcane Tools</p>
-              <h1>DnD Dice Roller</h1>
-            </div>
+          <img class="brand-icon" src="assets/icons/Dice-Icon.png" alt="" />
+          <div>
+            <p class="eyebrow">Arcane Tools</p>
+            <h1>DnD Dice Roller</h1>
+            <p class="app-version">v%APP_VERSION%</p>
           </div>
-          <p class="subtitle">Roll single or multi-dice formulas. <span class="app-version">v%APP_VERSION%</span></p>
         </header>
 
         <section class="preset-panel" aria-label="Preset rolls">
-          <div class="preset-head">
-            <p class="preset-label">Quick Presets</p>
-            <button id="editPresetsBtn" class="preset-edit" type="button">Edit</button>
+          <div class="panel-head">
+            <h2 class="panel-label">Quick Presets</h2>
+            <button id="editPresetsBtn" class="small-btn" type="button">Edit</button>
           </div>
-          <div class="preset-grid">
-            <button class="preset-btn" type="button" data-preset="1d20+5" data-icon="assets/icons/sword-1.png" aria-label="Attack preset">
-              <img class="preset-icon" src="assets/icons/sword-1.png" alt="" />
-            </button>
-            <button class="preset-btn" type="button" data-preset="1d20+3" data-icon="assets/icons/sword-2.png" aria-label="Skill preset">
-              <img class="preset-icon" src="assets/icons/sword-2.png" alt="" />
-            </button>
-            <button class="preset-btn" type="button" data-preset="2d6+3" data-icon="assets/icons/crossbow-1.png" aria-label="Damage preset">
-              <img class="preset-icon" src="assets/icons/crossbow-1.png" alt="" />
-            </button>
-            <button class="preset-btn" type="button" data-preset="1d12+2" data-icon="assets/icons/crossbow-2.png" aria-label="Power preset">
-              <img class="preset-icon" src="assets/icons/crossbow-2.png" alt="" />
-            </button>
-            <button class="preset-btn" type="button" data-preset="1d4+1d6+1d8+1d10+1d12+1d20" data-icon="assets/icons/Dice-Icon.png" aria-label="All dice preset">
-              <img class="preset-icon" src="assets/icons/Dice-Icon.png" alt="" />
-            </button>
-          </div>
+          <div id="presetGrid" class="preset-grid"></div>
         </section>
 
         <section class="dice-panel" aria-label="Dice picker">
-          <button class="die-btn" data-formula="1d4">1d4</button>
-          <button class="die-btn" data-formula="1d6">1d6</button>
-          <button class="die-btn" data-formula="1d8">1d8</button>
-          <button class="die-btn" data-formula="1d10">1d10</button>
-          <button class="die-btn" data-formula="1d12">1d12</button>
-          <button class="die-btn" data-formula="1d20">1d20</button>
+          <button class="die-btn" type="button" data-sides="4">1d4</button>
+          <button class="die-btn" type="button" data-sides="6">1d6</button>
+          <button class="die-btn" type="button" data-sides="8">1d8</button>
+          <button class="die-btn" type="button" data-sides="10">1d10</button>
+          <button class="die-btn" type="button" data-sides="12">1d12</button>
+          <button class="die-btn" type="button" data-sides="20">1d20</button>
         </section>
 
         <section class="formula-block" aria-label="Dice formula input">
-          <label for="formulaInput">Formula</label>
-          <input id="formulaInput" type="text" value="1d20" autocomplete="off" spellcheck="false" />
-          <div class="formula-actions">
+          <fieldset class="roll-mode" title="Used when the formula has exactly one d20">
+            <legend class="visually-hidden">d20 roll mode</legend>
+            <label><input type="radio" name="rollMode" value="disadvantage" /><span>Disadvantage</span></label>
+            <label><input type="radio" name="rollMode" value="normal" checked /><span>Normal</span></label>
+            <label><input type="radio" name="rollMode" value="advantage" /><span>Advantage</span></label>
+          </fieldset>
+          <div class="formula-row">
+            <input id="formulaInput" type="text" value="1d20" aria-label="Formula" autocomplete="off" spellcheck="false" />
             <button id="rollFormulaBtn" class="roll-btn" type="button">Roll</button>
-            <button id="clearHistoryBtn" class="clear-btn" type="button">Clear</button>
+            <button id="clearBtn" class="clear-btn" type="button">Clear</button>
           </div>
         </section>
 
         <section class="output-card" aria-live="polite">
-          <div class="output-head">
-            <h2>Latest Roll</h2>
-            <button id="copyResultBtn" class="result-copy" type="button">Copy</button>
+          <div class="panel-head">
+            <h2 class="panel-label">Latest Roll</h2>
+            <button id="copyResultBtn" class="small-btn" type="button">Copy</button>
           </div>
           <pre id="resultText">Press a die or roll a formula.</pre>
           <p class="result-total">Total: <span id="resultTotalValue">-</span></p>
+        </section>
+
+        <section class="history-card" aria-label="Roll history">
+          <div class="panel-head">
+            <h2 class="panel-label">History</h2>
+            <button id="clearHistoryBtn" class="small-btn" type="button">Clear log</button>
+          </div>
+          <ol id="historyList" class="history-list"></ol>
         </section>
       </aside>
 
       <section class="arena-wrap" aria-label="3D roll animation area">
         <div id="arena" class="arena"></div>
+        <div id="rollFace" class="roll-face">Ready</div>
+        <div class="settings-bar">
+          <button id="muteBtn" class="small-btn" type="button">Mute</button>
+          <input id="volumeInput" type="range" min="0" max="100" aria-label="Volume" />
+          <span class="settings-divider" aria-hidden="true"></span>
+          <label>Dice <input id="colorInput" type="color" aria-label="Dice colour" /></label>
+          <label><input id="randomColorInput" type="checkbox" /> Random</label>
+        </div>
       </section>
     </main>
+
+    <dialog id="presetDialog" class="preset-dialog" aria-labelledby="presetDialogTitle">
+      <form id="presetForm">
+        <h2 id="presetDialogTitle">Edit preset</h2>
+        <label>Name <input name="label" type="text" autocomplete="off" /></label>
+        <label>Formula <input name="formula" type="text" autocomplete="off" spellcheck="false" /></label>
+        <fieldset>
+          <legend>Icon</legend>
+          <div id="presetIcons" class="icon-options"></div>
+        </fieldset>
+        <p id="presetError" class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="presetCancelBtn" class="clear-btn" type="button">Cancel</button>
+          <button class="roll-btn" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
 
     <script type="module" src="script.js"></script>
   </body>

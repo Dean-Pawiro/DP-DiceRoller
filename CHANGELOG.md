@@ -2,6 +2,24 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 1.2.0 - 2026-12-16
+
+### Added
+- Full-screen animation and sound for a natural 20 or natural 1. Click or press a key to skip it.
+- Advantage and disadvantage for formulas with one d20.
+- History of the last 20 rolls.
+- Volume slider and mute button.
+- Dice colour picker, or random colours as before.
+
+### Changed
+- Presets show their names, and are edited in a form with a choice of icon.
+- The total stays visible over the dice until the next roll.
+- Copy also copies the total.
+
+### Fixed
+- The formula box and Roll button stay in view in small windows.
+- A die result that cannot be read now shows an error instead of a made-up number.
+
 ## 1.1.0 - 2026-12-15
 
 ### Added

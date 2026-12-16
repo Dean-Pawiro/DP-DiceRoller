@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg: #10141d;
   --panel: rgba(18, 24, 35, 0.84);
   --panel-strong: rgba(12, 18, 28, 0.95);
@@ -49,7 +50,7 @@ body {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(280px, 330px) 1fr;
+  grid-template-columns: minmax(290px, 340px) 1fr;
   width: 100vw;
   height: 100vh;
 }
@@ -58,28 +59,33 @@ body {
   background: var(--panel-strong);
   border-right: 1px solid var(--border);
   box-shadow: 14px 0 36px var(--shadow);
-  padding: 18px;
-  display: grid;
-  grid-template-rows: auto auto auto auto 1fr;
-  gap: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
   overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.sidebar > * {
+  flex-shrink: 0;
+}
+
+.title-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .title-block h1 {
-  margin: 4px 0;
-  font: 900 clamp(1.45rem, 2.3vw, 2rem) Georgia, "Times New Roman", serif;
+  margin: 2px 0;
+  font: 900 1.45rem Georgia, "Times New Roman", serif;
   letter-spacing: 0.02em;
 }
 
-.brand-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
 .brand-icon {
-  width: 90px;
-  height: 90px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
   filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.25));
 }
@@ -88,31 +94,18 @@ body {
   margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: var(--gold-strong);
   font-weight: 700;
-}
-
-.subtitle {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
 }
 
 .app-version {
-  color: var(--gold-strong);
-  font-weight: 700;
-  white-space: nowrap;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
 }
 
-.preset-panel {
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  padding: 10px;
-}
-
-.preset-head {
+.panel-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -120,15 +113,16 @@ body {
   margin-bottom: 8px;
 }
 
-.preset-label {
+.panel-label {
   margin: 0;
   font-size: 0.78rem;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.11em;
   color: var(--muted);
 }
 
-.preset-edit {
+.small-btn {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 4px 8px;
@@ -141,67 +135,69 @@ body {
   white-space: nowrap;
 }
 
-.preset-edit.is-active {
+.small-btn.is-active {
   border-color: color-mix(in srgb, var(--gold) 65%, var(--border));
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 25%, transparent);
 }
 
 .preset-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 7px;
 }
 
 .preset-btn {
-  width: 54px;
-  height: 54px;
-  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
   border: 1px solid var(--border-soft);
-  border-radius: 999px;
-  padding: 0;
+  border-radius: 10px;
+  padding: 3px 5px;
   cursor: pointer;
   color: var(--ink);
   background: #000;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 130ms ease, border-color 130ms ease, box-shadow 130ms ease;
+  text-align: left;
+  transition: border-color 130ms ease, box-shadow 130ms ease;
 }
 
 .preset-btn:hover {
-  transform: translateY(-1px) scale(1.03);
   border-color: rgba(180, 122, 42, 0.72);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
-.preset-btn:active {
-  transform: translateY(0) scale(0.98);
+.preset-icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
 }
 
-.preset-icon {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
-  pointer-events: none;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+.preset-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font: 600 0.7rem/1.2 "Segoe UI", Tahoma, sans-serif;
 }
 
 .preset-btn.is-editing {
   border-color: color-mix(in srgb, var(--gold) 68%, var(--border));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--gold) 48%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 48%, transparent);
 }
 
 .dice-panel {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
 }
 
 .die-btn {
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 10px 8px;
-  font: 700 0.95rem Georgia, "Times New Roman", serif;
+  padding: 9px 2px;
+  font: 700 0.85rem Georgia, "Times New Roman", serif;
   letter-spacing: 0.03em;
   color: var(--ink);
   background: var(--button-bg);
@@ -215,45 +211,90 @@ body {
   border-color: rgba(180, 122, 42, 0.65);
 }
 
+.preset-panel,
 .formula-block,
 .output-card,
 .history-card {
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--panel);
-  padding: 12px;
+  padding: 10px;
 }
 
-.formula-block label {
-  display: block;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  margin-bottom: 6px;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-#formulaInput {
+.roll-mode {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 8px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.roll-mode label {
+  position: relative;
+}
+
+.roll-mode input,
+.icon-options input {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.roll-mode span {
+  display: block;
+  padding: 7px 2px;
+  text-align: center;
+  font: 700 0.72rem "Segoe UI", Tahoma, sans-serif;
+  color: var(--muted);
+}
+
+.roll-mode input:checked + span {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--gold) 32%, transparent);
+}
+
+.roll-mode input:focus-visible + span {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.formula-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 7px;
+}
+
+#formulaInput,
+.preset-dialog input[type="text"] {
+  width: 100%;
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: 9px;
   background: color-mix(in srgb, var(--panel-strong) 78%, transparent);
   color: var(--ink);
   font: 700 0.98rem "Segoe UI", Tahoma, sans-serif;
-  padding: 10px 11px;
+  padding: 9px 10px;
   outline: none;
 }
 
-#formulaInput:focus {
+#formulaInput:focus,
+.preset-dialog input[type="text"]:focus {
   border-color: color-mix(in srgb, var(--gold) 70%, var(--border));
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 28%, transparent);
-}
-
-.formula-actions {
-  margin-top: 9px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
 }
 
 .roll-btn,
@@ -278,46 +319,72 @@ body {
   background: var(--button-bg);
 }
 
-.output-card h2 {
-  margin: 0 0 8px;
-  font: 700 0.95rem Georgia, "Times New Roman", serif;
-  letter-spacing: 0.04em;
-}
-
-.output-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.result-copy {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 4px 8px;
-  background: var(--button-bg);
-  color: var(--ink);
-  cursor: pointer;
-  font: 700 0.7rem "Segoe UI", Tahoma, sans-serif;
-  text-transform: uppercase;
-}
-
 #resultText {
   margin: 0;
-  min-height: 68px;
+  min-height: 20px;
+  max-height: 150px;
+  overflow-y: auto;
   white-space: pre-wrap;
-  font: 700 0.95rem/1.35 "Segoe UI", Tahoma, sans-serif;
+  font: 700 0.92rem/1.35 "Segoe UI", Tahoma, sans-serif;
 }
 
 .result-total {
-  margin: 8px 0 0;
-  font: 700 0.86rem "Segoe UI", Tahoma, sans-serif;
+  margin: 6px 0 0;
+  font: 700 0.95rem "Segoe UI", Tahoma, sans-serif;
   color: var(--gold-strong);
-  letter-spacing: 0.03em;
 }
 
 #resultTotalValue {
   color: var(--ink);
+  font-size: 1.3rem;
+}
+
+.sidebar > .history-card {
+  flex: 1 0 120px;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-list {
+  flex: 1 1 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  font: 600 0.8rem/1.3 "Segoe UI", Tahoma, sans-serif;
+}
+
+.history-list li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  padding: 4px 6px 4px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.history-list time,
+.history-list .is-empty {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.history-list span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-list li.is-empty {
+  display: block;
+}
+
+.history-list .is-success strong {
+  color: #ffd36b;
+}
+
+.history-list .is-failure strong {
+  color: #ff7a6b;
 }
 
 .arena-wrap {
@@ -344,7 +411,7 @@ body {
 
 .roll-face {
   position: absolute;
-  top: 14px;
+  bottom: 14px;
   right: 14px;
   min-width: 84px;
   padding: 7px 12px;
@@ -366,22 +433,260 @@ body {
   transform: translateY(0);
 }
 
-@media (max-width: 940px) {
+.settings-bar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  font: 600 0.78rem "Segoe UI", Tahoma, sans-serif;
+}
+
+.settings-bar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.settings-bar input {
+  margin: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.settings-bar input[type="range"] {
+  width: 90px;
+}
+
+.settings-bar input[type="color"] {
+  width: 30px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: none;
+}
+
+.settings-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+}
+
+.preset-dialog {
+  width: min(360px, calc(100vw - 32px));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  color: var(--ink);
+  background: #0c121c;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.preset-dialog::backdrop {
+  background: rgba(4, 6, 10, 0.65);
+}
+
+.preset-dialog form {
+  display: grid;
+  gap: 12px;
+}
+
+.preset-dialog h2 {
+  margin: 0;
+  font: 700 1.15rem Georgia, "Times New Roman", serif;
+}
+
+.preset-dialog form > label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.preset-dialog fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.preset-dialog legend {
+  padding: 0 0 5px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.icon-options {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-options label {
+  position: relative;
+}
+
+.icon-options img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #000;
+  object-fit: contain;
+}
+
+.icon-options input:checked + img {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 40%, transparent);
+}
+
+.icon-options input:focus-visible + img {
+  outline: 2px solid var(--ink);
+}
+
+.form-error {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 0.82rem;
+  color: #ff8d80;
+}
+
+.dialog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.crit-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 42%, rgba(6, 8, 14, 0.72), rgba(2, 3, 6, 0.94));
+  animation: crit-in 220ms ease-out;
+  transition: opacity 380ms ease;
+}
+
+.crit-overlay.is-leaving {
+  opacity: 0;
+}
+
+.crit-overlay canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.crit-text {
+  position: absolute;
+  inset: 70% 12px auto;
+  text-align: center;
+  opacity: 0;
+}
+
+.crit-overlay.has-landed .crit-text {
+  opacity: 1;
+  animation: crit-text-in 420ms cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.crit-text strong {
+  display: block;
+  font: 900 clamp(1.9rem, 7vw, 4.4rem) / 1.05 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffd98a;
+  text-shadow: 0 0 28px rgba(255, 176, 46, 0.75), 0 3px 0 #5b3306;
+}
+
+.crit-text span {
+  display: block;
+  margin-top: 8px;
+  font: 700 clamp(0.9rem, 2.4vw, 1.3rem) "Segoe UI", Tahoma, sans-serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.crit-overlay.is-failure .crit-text strong {
+  color: #ff5a4a;
+  text-shadow: 0 0 28px rgba(220, 30, 40, 0.8), 0 3px 0 #3c060b;
+}
+
+@keyframes crit-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes crit-text-in {
+  from {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background-glow,
+  .crit-overlay,
+  .crit-overlay.has-landed .crit-text {
+    animation: none;
+  }
+}
+
+/* Narrow windows: controls on top, dice below. Formula and Roll stay in view. */
+@media (max-width: 720px) {
   .layout-shell {
     grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-    overflow: hidden;
+    grid-template-rows: minmax(0, 60vh) minmax(0, 1fr);
   }
 
   .sidebar {
     border-right: 0;
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 12px 30px var(--shadow);
-    grid-template-rows: auto auto auto auto auto;
-    max-height: 46vh;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .title-block h1 {
+    font-size: 1.1rem;
+  }
+
+  .title-block > div {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .eyebrow {
+    display: none;
   }
 
   .arena-wrap {
     border-left: 0;
+  }
+
+  .roll-face {
+    top: 10px;
+    right: 10px;
+    bottom: auto;
+  }
+
+  .settings-bar {
+    top: auto;
+    bottom: 10px;
+    left: 10px;
   }
 }
